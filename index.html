@@ -944,7 +944,7 @@ function shopCanScroll(dir){
 }
 
 
-/* EXTERNAL LINKS — smooth fade, open new tab, stay on feed */
+/* EXTERNAL LINKS — open immediately, smooth fade overlay */
 
 var exitOverlay = document.getElementById('exit-overlay');
 var navigating = false;
@@ -955,22 +955,22 @@ function openHref(href){
 
   navigating = true;
 
+  // Show black overlay immediately for smooth visual feedback
   if(exitOverlay){
     exitOverlay.classList.add('show');
   }
 
+  // Open the new tab RIGHT AWAY (same user-gesture stack)
+  // This prevents Android Chrome from blocking the popup
+  window.open(href, '_blank', 'noopener,noreferrer');
+
+  // Keep the overlay briefly so the transition feels intentional,
+  // then clear the navigating flag so future taps work.
+  // The actual reset of the overlay happens on visibilitychange
+  // when the user returns to this tab.
   setTimeout(function(){
-
-    window.open(href, '_blank', 'noopener,noreferrer');
-
-    setTimeout(function(){
-      if(exitOverlay){
-        exitOverlay.classList.remove('show');
-      }
-      navigating = false;
-    }, 180);
-
-  }, 320);
+    navigating = false;
+  }, 400);
 
 }
 
@@ -1151,6 +1151,12 @@ window.addEventListener('orientationchange', function(){
 document.addEventListener('visibilitychange', function(){
 
   if(document.visibilityState === 'visible'){
+
+    // Reset the black exit overlay so the feed is fully visible again
+    if(exitOverlay){
+      exitOverlay.classList.remove('show');
+    }
+    navigating = false;
 
     setTimeout(function(){
 
