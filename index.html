@@ -521,7 +521,7 @@ body{
 }
 
 
-/* LINK EXIT TRANSITION */
+/* LINK EXIT TRANSITION – smoother & faster */
 
 #exit-overlay{
   position:fixed;
@@ -531,7 +531,7 @@ body{
   opacity:0;
   visibility:hidden;
   pointer-events:none;
-  transition:opacity .32s ease,visibility .32s ease;
+  transition:opacity .18s ease, visibility .18s ease;
 }
 
 #exit-overlay.show{
@@ -954,7 +954,7 @@ function shopCanScroll(dir){
 }
 
 
-/* EXTERNAL LINKS — open immediately, smooth fade overlay */
+/* EXTERNAL LINKS — smooth & fast exit */
 
 var exitOverlay = document.getElementById('exit-overlay');
 var navigating = false;
@@ -965,22 +965,21 @@ function openHref(href){
 
   navigating = true;
 
-  // Show black overlay immediately for smooth visual feedback
-  if(exitOverlay){
-    exitOverlay.classList.add('show');
-  }
-
-  // Open the new tab RIGHT AWAY (same user-gesture stack)
-  // This prevents Android Chrome from blocking the popup
+  // Open immediately while still in the user gesture (critical for Android)
   window.open(href, '_blank', 'noopener,noreferrer');
 
-  // Keep the overlay briefly so the transition feels intentional,
-  // then clear the navigating flag so future taps work.
-  // The actual reset of the overlay happens on visibilitychange
-  // when the user returns to this tab.
+  // Show the overlay a split-second later so it feels like a clean fade
+  // instead of a sudden black square
+  requestAnimationFrame(function(){
+    if(exitOverlay){
+      exitOverlay.classList.add('show');
+    }
+  });
+
+  // Reset the flag quickly so the next tap works
   setTimeout(function(){
     navigating = false;
-  }, 400);
+  }, 280);
 
 }
 
@@ -1162,7 +1161,7 @@ document.addEventListener('visibilitychange', function(){
 
   if(document.visibilityState === 'visible'){
 
-    // Reset the black exit overlay so the feed is fully visible again
+    // Cleanly remove the overlay when user comes back
     if(exitOverlay){
       exitOverlay.classList.remove('show');
     }
