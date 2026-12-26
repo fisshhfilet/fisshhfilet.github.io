@@ -5,492 +5,491 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="theme-color" content="#000000">
-
 <title>fisshhfilet.github.io</title>
 
 <link rel="preload" as="image" href="hakrs.jpg" fetchpriority="high">
 <link rel="preload" as="image" href="betty.jpg">
-
-<link rel="dns-prefetch" href="//www.instagram.com">
+<link rel="preconnect" href="https://www.instagram.com">
 <link rel="dns-prefetch" href="//www.sephora.com">
 <link rel="dns-prefetch" href="//naturalcatchtuna.com">
 <link rel="dns-prefetch" href="//kalshi.com">
 <link rel="dns-prefetch" href="//grok.com">
-<link rel="preconnect" href="https://www.instagram.com">
 
 <style>
 
 *{
-  margin:0;
-  padding:0;
-  box-sizing:border-box;
-  -webkit-tap-highlight-color:transparent;
+margin:0;
+padding:0;
+box-sizing:border-box;
+-webkit-tap-highlight-color:transparent;
 }
 
 html,body{
-  width:100%;
-  height:100%;
-  background:#000;
-  position:fixed;
-  inset:0;
-  overflow:hidden;
-  touch-action:none;
-  overscroll-behavior:none;
+width:100%;
+height:100%;
+background:#000;
+position:fixed;
+inset:0;
+overflow:hidden;
+touch-action:none;
+overscroll-behavior:none;
 }
 
 body{
-  font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;
-  -webkit-font-smoothing:antialiased;
+font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;
+-webkit-font-smoothing:antialiased;
 }
 
 #feed{
-  position:absolute;
-  inset:0;
-  overflow:hidden;
-  background:#000;
-  isolation:isolate;
+position:absolute;
+inset:0;
+overflow:hidden;
+background:#000;
+isolation:isolate;
 }
 
 #track{
-  width:100%;
-  transform:translate3d(0,0,0);
-  will-change:transform;
+width:100%;
+will-change:transform;
+transform:translate3d(0,0,0);
 }
 
 .page{
-  width:100%;
-  height:100%;
-  background:#000;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  position:relative;
-  overflow:hidden;
-  flex-shrink:0;
-  contain:layout paint;
+width:100%;
+height:100%;
+background:#000;
+display:flex;
+align-items:center;
+justify-content:center;
+position:relative;
+overflow:hidden;
+flex-shrink:0;
+contain:layout paint;
+isolation:isolate;
 }
 
 .page > img,
 .page > video,
 .betty img{
-  width:100%;
-  height:100%;
-  object-fit:contain;
-  object-position:center center;
-  background:#000;
-  display:block;
-  pointer-events:none;
+width:100%;
+height:100%;
+object-fit:contain;
+object-position:center center;
+background:#000;
+display:block;
+pointer-events:none;
 }
-
-.page.white-bg{background:#fff}
-.page.white-bg img{background:#fff}
 
 .betty{
-  width:100%;
-  height:100%;
+width:100%;
+height:100%;
 }
 
-/* VIDEO PRESENTATION */
+.page.white-bg,
+.page.white-bg img{
+background:#fff;
+}
+
+/* VIDEO */
+
+.video-page{
+background:#000;
+overflow:hidden;
+isolation:isolate;
+}
 
 .video-page video{
-  position:absolute;
-  inset:0;
-  opacity:0;
-  transition:opacity .18s ease;
+position:absolute;
+inset:0;
+width:100%;
+height:100%;
+object-fit:contain;
+background:#000;
+opacity:0;
+transition:none;
 }
 
 .video-page video.ready{
-  opacity:1;
-}
-
-.video-poster{
-  position:absolute;
-  inset:0;
-  width:100%;
-  height:100%;
-  object-fit:contain;
-  pointer-events:none;
+opacity:1;
 }
 
 .video-loading{
-  position:absolute;
-  left:50%;
-  bottom:calc(env(safe-area-inset-bottom) + 24px);
-  width:20px;
-  height:20px;
-  margin-left:-10px;
-  border:1px solid rgba(255,255,255,.15);
-  border-top-color:#ddd;
-  border-radius:50%;
-  opacity:0;
-  pointer-events:none;
+position:absolute;
+left:50%;
+bottom:calc(env(safe-area-inset-bottom) + 24px);
+width:20px;
+height:20px;
+margin-left:-10px;
+border:1px solid rgba(255,255,255,.15);
+border-top-color:#ddd;
+border-radius:50%;
+opacity:0;
+pointer-events:none;
+z-index:2;
 }
 
 .video-page.buffering .video-loading{
-  opacity:1;
-  animation:bufferSpin .8s linear infinite;
+opacity:1;
+animation:bufferSpin .8s linear infinite;
 }
 
 @keyframes bufferSpin{
-  to{transform:rotate(360deg)}
+to{transform:rotate(360deg)}
 }
 
-/* FULL PAGE LINKS */
+/* LINKS */
 
 .tap{
-  position:absolute;
-  inset:0;
-  z-index:5;
-  cursor:pointer;
-  background:transparent;
-  outline:none;
-  touch-action:manipulation;
+position:absolute;
+inset:0;
+z-index:5;
+cursor:pointer;
+background:transparent;
+touch-action:manipulation;
 }
 
 .tap:active,
 .tap:focus{
-  background:transparent;
-  outline:none;
+background:transparent;
+outline:none;
 }
 
-/* ORIGINAL OPENING */
+/* OPENING */
 
 .opening{
-  position:fixed;
-  inset:0;
-  background:#000;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  z-index:9999;
-  pointer-events:none;
-  opacity:1;
-  visibility:visible;
-  animation:openingOut .7s ease 2.8s forwards;
+position:fixed;
+inset:0;
+background:#000;
+display:flex;
+align-items:center;
+justify-content:center;
+z-index:9999;
+pointer-events:none;
+opacity:1;
+visibility:visible;
+animation:openingOut .7s ease 2.8s forwards;
 }
 
 .opening span{
-  color:#a8a8a8;
-  font-size:10px;
-  letter-spacing:.32em;
-  opacity:0;
-  animation:txtIn .8s ease .3s forwards,
-            txtOut .6s ease 2s forwards;
+color:#a8a8a8;
+font-size:10px;
+letter-spacing:.32em;
+opacity:0;
+animation:txtIn .8s ease .3s forwards,
+txtOut .6s ease 2s forwards;
 }
 
 @keyframes txtIn{
-  from{opacity:0}
-  to{opacity:1}
+from{opacity:0}
+to{opacity:1}
 }
 
 @keyframes txtOut{
-  from{opacity:1}
-  to{opacity:0}
+from{opacity:1}
+to{opacity:0}
 }
 
 @keyframes openingOut{
-  from{opacity:1;visibility:visible}
-  to{opacity:0;visibility:hidden}
+from{opacity:1;visibility:visible}
+to{opacity:0;visibility:hidden}
 }
 
 /* SHOP */
 
 .shop{
-  width:100%;
-  max-width:430px;
-  height:100%;
-  background:#000;
-  display:flex;
-  flex-direction:column;
-  overflow-y:auto;
-  color:#e8e8e8;
-  padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom);
-  -webkit-overflow-scrolling:touch;
-  overscroll-behavior:contain;
-  touch-action:pan-y;
+width:100%;
+max-width:430px;
+height:100%;
+background:#000;
+display:flex;
+flex-direction:column;
+overflow-y:auto;
+color:#e8e8e8;
+padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom);
+-webkit-overflow-scrolling:touch;
+overscroll-behavior:contain;
+touch-action:pan-y;
 }
 
 .avatars{
-  display:flex;
-  gap:10px;
-  overflow-x:auto;
-  padding:10px 12px;
-  -webkit-overflow-scrolling:touch;
-  flex-shrink:0;
+display:flex;
+gap:10px;
+overflow-x:auto;
+padding:10px 12px;
+flex-shrink:0;
+-webkit-overflow-scrolling:touch;
 }
 
 .av{
-  flex:0 0 56px;
-  text-align:center;
-  text-decoration:none;
-  opacity:.35;
-  color:inherit;
-  cursor:pointer;
-  touch-action:manipulation;
+flex:0 0 56px;
+text-align:center;
+text-decoration:none;
+opacity:.35;
+color:inherit;
+cursor:pointer;
+touch-action:manipulation;
 }
 
 .av.active{opacity:1}
 
 .av .c{
-  width:52px;
-  height:52px;
-  border-radius:50%;
-  overflow:hidden;
-  background:#111;
-  margin:0 auto;
-  border:2px solid #2a2a2a;
-  flex-shrink:0;
+width:52px;
+height:52px;
+border-radius:50%;
+overflow:hidden;
+background:#111;
+margin:0 auto;
+border:2px solid #2a2a2a;
+flex-shrink:0;
 }
 
 .av.active .c{
-  border-color:#fff;
-  box-shadow:0 0 0 2px #fff;
+border-color:#fff;
+box-shadow:0 0 0 2px #fff;
 }
 
 .av .c img{
-  width:100%;
-  height:100%;
-  object-fit:cover;
-  object-position:center center;
-  pointer-events:none;
-  display:block;
-  border-radius:50%;
+width:100%;
+height:100%;
+object-fit:cover;
+object-position:center center;
+pointer-events:none;
+display:block;
+border-radius:50%;
 }
 
 .av i{
-  font-style:normal;
-  font-size:7px;
-  color:#666;
-  margin-top:5px;
-  display:block;
-  letter-spacing:.08em;
+font-style:normal;
+font-size:7px;
+color:#666;
+margin-top:5px;
+display:block;
+letter-spacing:.08em;
 }
 
 .av.seph{opacity:1}
 
 .av.seph i{
-  color:#fff;
-  font-weight:900;
+color:#fff;
+font-weight:900;
 }
 
 .toggle{
-  margin:4px 12px 10px;
-  background:#111;
-  border-radius:999px;
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  padding:3px;
-  gap:3px;
-  flex-shrink:0;
+margin:4px 12px 10px;
+background:#111;
+border-radius:999px;
+display:grid;
+grid-template-columns:1fr 1fr;
+padding:3px;
+gap:3px;
+flex-shrink:0;
 }
 
 .toggle button{
-  height:36px;
-  border-radius:999px;
-  border:0;
-  font-size:9px;
-  font-weight:800;
-  letter-spacing:.08em;
-  background:#1a1a1a;
-  color:#8a8a8a;
+height:36px;
+border-radius:999px;
+border:0;
+font-size:9px;
+font-weight:800;
+letter-spacing:.08em;
+background:#1a1a1a;
+color:#8a8a8a;
 }
 
 .toggle button.on{
-  background:#ff2a6d;
-  color:#fff;
+background:#ff2a6d;
+color:#fff;
 }
 
 .img{
-  margin:0 12px;
-  border-radius:18px;
-  overflow:hidden;
-  border:3px solid #ff5a1f;
-  background:#000;
-  aspect-ratio:16/10;
-  flex-shrink:0;
+margin:0 12px;
+border-radius:18px;
+overflow:hidden;
+border:3px solid #ff5a1f;
+background:#000;
+aspect-ratio:16/10;
+flex-shrink:0;
 }
 
 .img img{
-  width:100%;
-  height:100%;
-  object-fit:cover;
-  display:block;
+width:100%;
+height:100%;
+object-fit:cover;
+display:block;
 }
 
 .swipe{
-  text-align:center;
-  padding:8px 12px 2px;
-  font-size:8px;
-  letter-spacing:.28em;
-  color:#555;
-  flex-shrink:0;
+text-align:center;
+padding:8px 12px 2px;
+font-size:8px;
+letter-spacing:.28em;
+color:#555;
+flex-shrink:0;
 }
 
 .live{
-  text-align:center;
-  padding:0 12px 10px;
-  font-size:9px;
-  color:#ff2a6d;
-  letter-spacing:.06em;
-  font-weight:700;
-  flex-shrink:0;
+text-align:center;
+padding:0 12px 10px;
+font-size:9px;
+color:#ff2a6d;
+letter-spacing:.06em;
+font-weight:700;
+flex-shrink:0;
 }
 
 .grid{
-  padding:0 12px 10px;
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:8px;
-  flex-shrink:0;
+padding:0 12px 10px;
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:8px;
+flex-shrink:0;
 }
 
 .card{
-  background:#111;
-  border:1px solid #1a1a1a;
-  border-radius:10px;
-  padding:12px 10px;
+background:#111;
+border:1px solid #1a1a1a;
+border-radius:10px;
+padding:12px 10px;
 }
 
 .card b{
-  font-size:8px;
-  color:#555;
-  display:block;
-  margin-bottom:8px;
-  letter-spacing:.08em;
-  font-weight:700;
+font-size:8px;
+color:#555;
+display:block;
+margin-bottom:8px;
+letter-spacing:.08em;
+font-weight:700;
 }
 
 .card p{
-  font-size:10px;
-  line-height:1.35;
-  color:#ddd;
-  font-weight:700;
+font-size:10px;
+line-height:1.35;
+color:#ddd;
+font-weight:700;
 }
 
 .cta{
-  margin:0 12px 8px;
-  background:#fff;
-  color:#000;
-  border:0;
-  height:40px;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  font-size:11px;
-  font-weight:900;
-  letter-spacing:.18em;
-  flex-shrink:0;
+margin:0 12px 8px;
+background:#fff;
+color:#000;
+border:0;
+height:40px;
+display:flex;
+align-items:center;
+justify-content:center;
+font-size:11px;
+font-weight:900;
+letter-spacing:.18em;
+flex-shrink:0;
 }
 
 .cta.ghost{
-  background:#000;
-  color:#fff;
-  border:1px solid #333;
-  letter-spacing:.46em;
-  font-size:11px;
+background:#000;
+color:#fff;
+border:1px solid #333;
+letter-spacing:.46em;
+font-size:11px;
 }
 
 .add{
-  margin:0 12px 16px;
-  background:#111;
-  border:1px solid #1a1a1a;
-  border-radius:4px;
-  display:flex;
-  justify-content:space-between;
-  padding:14px 14px 14px 16px;
-  align-items:center;
-  flex-shrink:0;
+margin:0 12px 16px;
+background:#111;
+border:1px solid #1a1a1a;
+border-radius:4px;
+display:flex;
+justify-content:space-between;
+padding:14px 14px 14px 16px;
+align-items:center;
+flex-shrink:0;
 }
 
 .add span{
-  font-size:12px;
-  font-weight:900;
-  letter-spacing:.1em;
+font-size:12px;
+font-weight:900;
+letter-spacing:.1em;
 }
 
 .final{
-  flex-direction:column;
-  gap:38px;
-  text-align:center;
+flex-direction:column;
+gap:38px;
+text-align:center;
 }
 
-/* ORIGINAL GROK FLOATING HALO */
+/* ORIGINAL GROK HALO */
 
 .grok-bubble{
-  position:fixed;
-  right:14px;
-  bottom:calc(env(safe-area-inset-bottom) + 96px);
-  width:56px;
-  height:56px;
-  border-radius:50%;
-  z-index:9000;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  background:#0b0b0b;
-  border:1.5px solid rgba(255,255,255,.85);
-  box-shadow:0 6px 22px rgba(0,0,0,.6);
-  text-decoration:none;
-  touch-action:manipulation;
-  opacity:0;
-  visibility:hidden;
-  transition:opacity .4s ease,visibility .4s ease;
+position:fixed;
+right:14px;
+bottom:calc(env(safe-area-inset-bottom) + 96px);
+width:56px;
+height:56px;
+border-radius:50%;
+z-index:9000;
+display:flex;
+align-items:center;
+justify-content:center;
+background:#0b0b0b;
+border:1.5px solid rgba(255,255,255,.85);
+box-shadow:0 6px 22px rgba(0,0,0,.6);
+text-decoration:none;
+touch-action:manipulation;
+opacity:0;
+visibility:hidden;
+transition:opacity .4s ease,visibility .4s ease;
 }
 
 .grok-bubble::after{
-  content:"";
-  position:absolute;
-  inset:-2px;
-  border-radius:50%;
-  border:1.5px solid rgba(255,255,255,.55);
-  opacity:0;
-  pointer-events:none;
+content:"";
+position:absolute;
+inset:-2px;
+border-radius:50%;
+border:1.5px solid rgba(255,255,255,.55);
+opacity:0;
+pointer-events:none;
 }
 
 .grok-bubble svg{
-  width:28px;
-  height:28px;
-  display:block;
-  pointer-events:none;
+width:28px;
+height:28px;
+display:block;
+pointer-events:none;
 }
 
 .grok-bubble:active{
-  transform:scale(.92);
+transform:scale(.92);
 }
 
 .grok-bubble.glow{
-  opacity:1;
-  visibility:visible;
-  border-color:#fff;
-  animation:grokFloat 3.6s ease-in-out infinite,
-            grokGlow 1.8s ease-in-out infinite;
+opacity:1;
+visibility:visible;
+border-color:#fff;
+animation:grokFloat 3.6s ease-in-out infinite,
+grokGlow 1.8s ease-in-out infinite;
 }
 
 .grok-bubble.glow::after{
-  opacity:1;
-  border-color:rgba(255,255,255,.9);
-  animation:grokPulse 1.6s ease-out infinite;
+opacity:1;
+border-color:rgba(255,255,255,.9);
+animation:grokPulse 1.6s ease-out infinite;
 }
 
 @keyframes grokGlow{
-  0%,100%{
-    box-shadow:0 0 8px 2px rgba(255,255,255,.35),
-               0 6px 22px rgba(0,0,0,.6);
-  }
-  50%{
-    box-shadow:0 0 26px 9px rgba(255,255,255,.85),
-               0 6px 22px rgba(0,0,0,.6);
-  }
+0%,100%{
+box-shadow:0 0 8px 2px rgba(255,255,255,.35),0 6px 22px rgba(0,0,0,.6);
+}
+50%{
+box-shadow:0 0 26px 9px rgba(255,255,255,.85),0 6px 22px rgba(0,0,0,.6);
+}
 }
 
 @keyframes grokFloat{
-  0%,100%{transform:translateY(0)}
-  50%{transform:translateY(-8px)}
+0%,100%{transform:translateY(0)}
+50%{transform:translateY(-8px)}
 }
 
 @keyframes grokPulse{
-  0%{transform:scale(1);opacity:.7}
-  100%{transform:scale(1.6);opacity:0}
+0%{transform:scale(1);opacity:.7}
+100%{transform:scale(1.6);opacity:0}
 }
 
 </style>
@@ -586,11 +585,15 @@ aria-label="Open website"></a>
 
 </section>
 
-<!-- 09 SEPHORA VIDEO -->
+<!-- 09 SEPHORA -->
 
 <section class="page video-page">
 
-<video muted loop playsinline webkit-playsinline
+<video
+muted
+loop
+playsinline
+webkit-playsinline
 preload="none"
 disablepictureinpicture
 data-src="Sephora.mp4"></video>
@@ -631,17 +634,15 @@ data-src="Sephora.mp4"></video>
 
 </section>
 
-<!-- 14 HAKRs FLIP LIVE VIDEO -->
+<!-- 14 HAKRs VIDEO - NO PHOTO OVERLAY -->
 
 <section class="page video-page">
 
-<img class="video-poster"
-src="Hakrs-live_flippa.jpg"
-alt=""
-loading="lazy"
-decoding="async">
-
-<video muted loop playsinline webkit-playsinline
+<video
+muted
+loop
+playsinline
+webkit-playsinline
 preload="none"
 disablepictureinpicture
 data-src="hakrs-flip-live.mp4"></video>
@@ -658,89 +659,74 @@ data-src="hakrs-flip-live.mp4"></video>
 
 <div class="avatars">
 
-<a class="av seph active"
-href="https://www.sephora.com/"
-target="_blank"
-rel="noopener noreferrer"
-aria-label="Open Sephora">
+<a class="av seph active" href="https://www.sephora.com/" target="_blank" rel="noopener noreferrer" aria-label="Open Sephora">
 
 <div class="c">
 <img src="sephora.jpg" width="104" height="104" alt="" loading="lazy" decoding="async">
 </div>
 
 <i>SEPHORA</i>
+
 </a>
 
-<a class="av"
-href="https://www.sephora.com/"
-target="_blank"
-rel="noopener noreferrer">
+<a class="av" href="https://www.sephora.com/" target="_blank" rel="noopener noreferrer">
 
 <div class="c">
 <img src="betty.jpg" width="104" height="104" alt="" loading="lazy" decoding="async">
 </div>
 
 <i>HOST</i>
+
 </a>
 
-<a class="av"
-href="https://www.sephora.com/"
-target="_blank"
-rel="noopener noreferrer">
+<a class="av" href="https://www.sephora.com/" target="_blank" rel="noopener noreferrer">
 
 <div class="c">
 <img src="waista.jpg" width="104" height="104" alt="" loading="lazy" decoding="async">
 </div>
 
 <i>HOME</i>
+
 </a>
 
-<a class="av"
-href="https://www.sephora.com/"
-target="_blank"
-rel="noopener noreferrer">
+<a class="av" href="https://www.sephora.com/" target="_blank" rel="noopener noreferrer">
 
 <div class="c">
 <img src="qr-ware.jpg" width="104" height="104" alt="" loading="lazy" decoding="async">
 </div>
 
 <i>PM</i>
+
 </a>
 
-<a class="av"
-href="https://www.sephora.com/"
-target="_blank"
-rel="noopener noreferrer">
+<a class="av" href="https://www.sephora.com/" target="_blank" rel="noopener noreferrer">
 
 <div class="c">
 <img src="Sharkbait.jpg" width="104" height="104" alt="" loading="lazy" decoding="async">
 </div>
 
 <i>FD</i>
+
 </a>
 
-<a class="av"
-href="https://www.sephora.com/"
-target="_blank"
-rel="noopener noreferrer">
+<a class="av" href="https://www.sephora.com/" target="_blank" rel="noopener noreferrer">
 
 <div class="c">
 <img src="hakrs-pier-flip-clean.jpg" width="104" height="104" alt="" loading="lazy" decoding="async">
 </div>
 
 <i>GD</i>
+
 </a>
 
-<a class="av"
-href="https://www.sephora.com/"
-target="_blank"
-rel="noopener noreferrer">
+<a class="av" href="https://www.sephora.com/" target="_blank" rel="noopener noreferrer">
 
 <div class="c">
 <img src="adults-only-beach.jpg" width="104" height="104" alt="" loading="lazy" decoding="async">
 </div>
 
 <i>ED</i>
+
 </a>
 
 </div>
@@ -811,11 +797,15 @@ rel="noopener noreferrer">
 
 </section>
 
-<!-- 17 HERSHEY VIDEO -->
+<!-- 17 HERSHEY -->
 
 <section class="page video-page">
 
-<video muted loop playsinline webkit-playsinline
+<video
+muted
+loop
+playsinline
+webkit-playsinline
 preload="none"
 disablepictureinpicture
 data-src="Hershey.mp4"></video>
@@ -883,11 +873,7 @@ target="_blank"
 rel="noopener noreferrer"
 aria-label="Open Grok">
 
-<svg viewBox="0 0 24 24"
-fill="none"
-stroke="#fff"
-stroke-width="2"
-stroke-linecap="round">
+<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round">
 
 <circle cx="12" cy="12" r="8"/>
 <path d="M7 17 L18 6"/>
@@ -908,20 +894,15 @@ const pages = Array.from(document.querySelectorAll('.page'));
 const shop = document.querySelector('.shop');
 const avatars = document.querySelector('.avatars');
 const grok = document.querySelector('.grok-bubble');
-
 const videos = pages.map(p => p.querySelector('video'));
-
-const glowIdx = pages.findIndex(p =>
-  p.hasAttribute('data-grok-glow')
-);
-
+const glowIdx = pages.findIndex(p => p.hasAttribute('data-grok-glow'));
 const n = pages.length;
+
 const states = new WeakMap();
 const decoded = new WeakSet();
+const connections = new Set(['https://www.instagram.com']);
 
-const connections = new Set([
-  'https://www.instagram.com'
-]);
+const SWIPE_MS = 260;
 
 let i = 0;
 let H = 0;
@@ -933,60 +914,59 @@ let suppressClickUntil = 0;
 let warmTimer = 0;
 let navigating = false;
 let navigationTimer = 0;
+let transitionTimer = 0;
+let transitioning = false;
+let transitionToken = 0;
 
-/* NETWORK OPTIMIZATION */
+/* NETWORK */
 
 function slowNetwork(){
 
-  const c = navigator.connection;
+const c = navigator.connection;
 
-  return !!(
-    c && (
-      c.saveData ||
-      /(^|-)2g$/.test(c.effectiveType || '')
-    )
-  );
+return !!(c && (
+c.saveData ||
+/(^|-)2g$/.test(c.effectiveType || '')
+));
 
 }
 
 function preconnect(url){
 
-  try{
+try{
 
-    const origin = new URL(url,location.href).origin;
+const origin = new URL(url,location.href).origin;
 
-    if(
-      origin === location.origin ||
-      connections.has(origin) ||
-      connections.size >= 8
-    ) return;
+if(origin === location.origin ||
+connections.has(origin) ||
+connections.size >= 8) return;
 
-    connections.add(origin);
+connections.add(origin);
 
-    const link = document.createElement('link');
+const link = document.createElement('link');
 
-    link.rel = 'preconnect';
-    link.href = origin;
+link.rel = 'preconnect';
+link.href = origin;
 
-    document.head.appendChild(link);
+document.head.appendChild(link);
 
-  }catch(e){}
+}catch(e){}
 
 }
 
 function warmLinks(index){
 
-  const page = pages[index];
+const page = pages[index];
 
-  if(!page) return;
+if(!page) return;
 
-  page.querySelectorAll('a[href]').forEach(a => {
-    preconnect(a.href);
-  });
+page.querySelectorAll('a[href]').forEach(a => {
+preconnect(a.href);
+});
 
-  if(index === glowIdx && grok){
-    preconnect(grok.href);
-  }
+if(index === glowIdx && grok){
+preconnect(grok.href);
+}
 
 }
 
@@ -994,55 +974,55 @@ function warmLinks(index){
 
 function setY(y,animate){
 
-  track.style.transition = animate
-    ? 'transform .26s cubic-bezier(.22,.85,.28,1)'
-    : 'none';
+track.style.transition = animate
+? 'transform .26s cubic-bezier(.22,.85,.28,1)'
+: 'none';
 
-  track.style.transform =
-    'translate3d(0,' + (-y) + 'px,0)';
+track.style.transform =
+'translate3d(0,' + (-y) + 'px,0)';
 
 }
 
 function currentY(){
 
-  try{
+try{
 
-    return -new DOMMatrixReadOnly(
-      getComputedStyle(track).transform
-    ).m42;
+return -new DOMMatrixReadOnly(
+getComputedStyle(track).transform
+).m42;
 
-  }catch(e){
+}catch(e){
 
-    return i * H;
+return i * H;
 
-  }
+}
 
 }
 
 function drawSwipe(y){
 
-  pendingY = y;
+pendingY = y;
 
-  if(swipeFrame) return;
+if(swipeFrame) return;
 
-  swipeFrame = requestAnimationFrame(function(){
+swipeFrame = requestAnimationFrame(function(){
 
-    swipeFrame = 0;
+swipeFrame = 0;
 
-    track.style.transform =
-      'translate3d(0,' + (-pendingY) + 'px,0)';
+track.style.transform =
+'translate3d(0,' + (-pendingY) + 'px,0)';
 
-  });
+});
 
 }
 
 function cancelSwipeFrame(){
 
-  if(swipeFrame){
-    cancelAnimationFrame(swipeFrame);
-  }
+if(swipeFrame){
+cancelAnimationFrame(swipeFrame);
+}
 
-  swipeFrame = 0;
+swipeFrame = 0;
 
 }
 
@@ -1050,257 +1030,334 @@ function cancelSwipeFrame(){
 
 function warmImages(index){
 
-  const page = pages[index];
+const page = pages[index];
 
-  if(!page) return;
+if(!page) return;
 
-  page.querySelectorAll('img').forEach(img => {
+page.querySelectorAll('img').forEach(img => {
 
-    img.loading = 'eager';
+img.loading = 'eager';
 
-    if(decoded.has(img)) return;
+if(decoded.has(img)) return;
 
-    decoded.add(img);
+decoded.add(img);
 
-    if(typeof img.decode === 'function'){
+if(typeof img.decode === 'function'){
 
-      img.decode().catch(function(){
-        decoded.delete(img);
-      });
-
-    }
-
-  });
+img.decode().catch(function(){
+decoded.delete(img);
+});
 
 }
 
-/* VIDEO PRELOADING */
+});
+
+}
+
+/* VIDEO PREPARATION */
 
 function prepareVideo(v,mode){
 
-  if(!v) return;
+if(!v) return;
 
-  v.muted = true;
-  v.defaultMuted = true;
-  v.playsInline = true;
-  v.preload = mode;
+v.muted = true;
+v.defaultMuted = true;
+v.playsInline = true;
 
-  if(!v.hasAttribute('src')){
-    v.src = v.dataset.src;
-  }
+if(v.preload !== 'auto' || mode === 'auto'){
+v.preload = mode;
+}
+
+if(!v.hasAttribute('src')){
+
+v.src = v.dataset.src;
+
+}
 
 }
 
 function active(v){
 
-  return (
-    videos[i] === v &&
-    !document.hidden &&
-    !navigating
-  );
+return videos[i] === v &&
+!document.hidden &&
+!navigating;
+
+}
+
+function canPlayNow(v){
+
+return active(v) && !transitioning;
 
 }
 
 function clearRecovery(v){
 
-  const s = states.get(v);
+const s = states.get(v);
 
-  if(!s) return;
+if(!s) return;
 
-  clearTimeout(s.timer);
-  s.timer = 0;
+clearTimeout(s.timer);
 
-}
-
-/* RESTART EVERY VIDEO FROM ZERO */
-
-function resetVideo(v){
-
-  if(!v) return;
-
-  const s = states.get(v);
-
-  clearRecovery(v);
-
-  s.token++;
-  s.pending = false;
-  s.restart = true;
-  s.retries = 0;
-
-  v.pause();
-
-  v.classList.remove('ready');
-
-  v.closest('.page').classList.remove('buffering');
-
-  if(v.readyState >= 1){
-
-    try{
-      v.currentTime = 0;
-    }catch(e){}
-
-  }
+s.timer = 0;
 
 }
 
-/* REVEAL ONLY AFTER VIDEO IS READY */
+/* PREPARE FIRST FRAME WITHOUT PLAYING */
+
+function primeFirstFrame(v){
+
+if(!v) return;
+
+const s = states.get(v);
+
+if(!s.restart) return;
+
+if(v.readyState < 1 || v.seeking) return;
+
+if(!v.paused){
+
+v.pause();
+
+}
+
+if(v.currentTime > .001){
+
+try{
+
+v.currentTime = 0;
+
+}catch(e){}
+
+return;
+
+}
+
+if(v.readyState >= 2){
+
+v.classList.add('ready');
+
+}
+
+}
+
+/* PAUSE OUTGOING VIDEO */
+
+function leaveVideo(v){
+
+if(!v) return;
+
+const s = states.get(v);
+
+clearRecovery(v);
+
+s.token++;
+s.pending = false;
+s.restart = true;
+s.retries = 0;
+
+v.pause();
+
+v.closest('.page').classList.remove('buffering');
+
+}
+
+/* RESET AFTER VIDEO IS OFFSCREEN */
+
+function resetOffscreen(v){
+
+if(!v || videos[i] === v) return;
+
+const s = states.get(v);
+
+s.restart = true;
+
+v.pause();
+
+if(v.readyState >= 1){
+
+try{
+
+if(v.currentTime > .001){
+
+v.classList.remove('ready');
+
+v.currentTime = 0;
+
+}
+
+}catch(e){}
+
+}
+
+primeFirstFrame(v);
+
+}
+
+/* REVEAL READY VIDEO */
 
 function revealVideo(v){
 
-  const s = states.get(v);
+if(v.seeking || v.readyState < 2) return;
 
-  if(
-    !active(v) ||
-    s.restart ||
-    v.seeking ||
-    v.readyState < 2
-  ) return;
+const s = states.get(v);
 
-  v.classList.add('ready');
+if(s.restart && v.currentTime > .001) return;
 
-  v.closest('.page').classList.remove('buffering');
+v.classList.add('ready');
+
+v.closest('.page').classList.remove('buffering');
 
 }
 
-/* PLAY ACTIVE VIDEO */
+/* PLAY AFTER SWIPE ARRIVAL */
 
 function playVideo(v){
 
-  if(!v || !active(v)) return;
+if(!v || !canPlayNow(v)) return;
 
-  const s = states.get(v);
+const s = states.get(v);
 
-  prepareVideo(v,'auto');
+prepareVideo(v,'auto');
 
-  if(s.restart){
+if(s.restart){
 
-    if(v.readyState < 1 || v.seeking){
+if(v.readyState < 1 || v.seeking){
 
-      v.closest('.page').classList.add('buffering');
+recover(v);
 
-      recover(v);
-
-      return;
-
-    }
-
-    if(v.currentTime > .001){
-
-      try{
-        v.currentTime = 0;
-      }catch(e){
-        recover(v);
-        return;
-      }
-
-      if(v.seeking) return;
-
-    }
-
-    s.restart = false;
-
-  }
-
-  if(v.seeking || s.pending) return;
-
-  if(!v.paused && !v.ended){
-
-    revealVideo(v);
-    return;
-
-  }
-
-  s.pending = true;
-
-  const token = ++s.token;
-
-  v.muted = true;
-
-  try{
-
-    Promise.resolve(v.play()).then(function(){
-
-      if(token !== s.token) return;
-
-      s.pending = false;
-
-      if(!active(v)){
-        v.pause();
-        return;
-      }
-
-      revealVideo(v);
-
-    }).catch(function(){
-
-      if(token !== s.token) return;
-
-      s.pending = false;
-
-      if(active(v)){
-        recover(v);
-      }
-
-    });
-
-  }catch(e){
-
-    s.pending = false;
-    recover(v);
-
-  }
+return;
 
 }
 
-/* BUFFER RECOVERY */
+if(v.currentTime > .001){
+
+try{
+
+v.currentTime = 0;
+
+}catch(e){
+
+recover(v);
+
+return;
+
+}
+
+if(v.seeking) return;
+
+}
+
+s.restart = false;
+
+}
+
+if(v.seeking || s.pending) return;
+
+if(!v.paused && !v.ended){
+
+revealVideo(v);
+
+return;
+
+}
+
+s.pending = true;
+
+const token = ++s.token;
+
+v.muted = true;
+
+try{
+
+Promise.resolve(v.play()).then(function(){
+
+if(token !== s.token) return;
+
+s.pending = false;
+
+if(!canPlayNow(v)){
+
+v.pause();
+
+return;
+
+}
+
+revealVideo(v);
+
+}).catch(function(){
+
+if(token !== s.token) return;
+
+s.pending = false;
+
+if(canPlayNow(v)){
+
+recover(v);
+
+}
+
+});
+
+}catch(e){
+
+s.pending = false;
+
+recover(v);
+
+}
+
+}
+
+/* STALL RECOVERY */
 
 function recover(v){
 
-  const s = states.get(v);
+const s = states.get(v);
 
-  if(
-    !active(v) ||
-    s.timer ||
-    s.retries >= 2
-  ) return;
+if(!canPlayNow(v) ||
+s.timer ||
+s.retries >= 2) return;
 
-  s.timer = setTimeout(function(){
+s.timer = setTimeout(function(){
 
-    s.timer = 0;
+s.timer = 0;
 
-    if(!active(v)) return;
+if(!canPlayNow(v)) return;
 
-    if(
-      v.readyState >= 3 &&
-      !v.paused &&
-      !v.seeking
-    ) return;
+if(v.readyState >= 3 &&
+!v.paused &&
+!v.seeking) return;
 
-    s.retries++;
+s.retries++;
 
-    if(v.error || v.networkState === 3){
+v.closest('.page').classList.add('buffering');
 
-      s.token++;
-      s.pending = false;
-      s.restart = true;
+if(v.error || v.networkState === 3){
 
-      v.classList.remove('ready');
+s.token++;
+s.pending = false;
+s.restart = true;
 
-      v.load();
+v.classList.remove('ready');
 
-    }else{
+v.load();
 
-      v.preload = 'auto';
+}else{
 
-    }
+v.preload = 'auto';
 
-    playVideo(v);
+}
 
-    if(v.readyState < 3 || v.paused){
-      recover(v);
-    }
+playVideo(v);
 
-  },2500);
+if(v.readyState < 3 || v.paused){
+
+recover(v);
+
+}
+
+},1800);
 
 }
 
@@ -1308,266 +1365,360 @@ function recover(v){
 
 videos.forEach(function(v){
 
-  if(!v) return;
+if(!v) return;
 
-  states.set(v,{
-    timer:0,
-    retries:0,
-    restart:true,
-    pending:false,
-    token:0
-  });
+states.set(v,{
 
-  const page = v.closest('.page');
-
-  v.addEventListener('loadedmetadata',function(){
-
-    if(active(v)){
-      playVideo(v);
-    }
-
-  });
-
-  v.addEventListener('loadeddata',function(){
-
-    if(active(v)){
-      playVideo(v);
-      revealVideo(v);
-    }
-
-  });
-
-  v.addEventListener('seeked',function(){
-
-    if(active(v)){
-      playVideo(v);
-      revealVideo(v);
-    }
-
-  });
-
-  v.addEventListener('canplay',function(){
-
-    if(active(v)){
-      playVideo(v);
-      revealVideo(v);
-    }
-
-  });
-
-  v.addEventListener('playing',function(){
-
-    if(!active(v)){
-
-      v.pause();
-      return;
-
-    }
-
-    clearRecovery(v);
-
-    states.get(v).retries = 0;
-
-    revealVideo(v);
-
-  });
-
-  ['waiting','stalled','error'].forEach(function(event){
-
-    v.addEventListener(event,function(){
-
-      if(!active(v)) return;
-
-      page.classList.add('buffering');
-
-      recover(v);
-
-    });
-
-  });
+timer:0,
+retries:0,
+restart:true,
+pending:false,
+token:0
 
 });
 
-/* PRELOAD NEARBY ADS AND VIDEOS */
+const page = v.closest('.page');
+
+['loadedmetadata','loadeddata','seeked','canplay'].forEach(function(event){
+
+v.addEventListener(event,function(){
+
+if(!v.hasAttribute('src')) return;
+
+const s = states.get(v);
+
+if(s.restart){
+
+primeFirstFrame(v);
+
+}
+
+if(canPlayNow(v)){
+
+playVideo(v);
+
+}
+
+if(!s.restart || v.currentTime <= .001){
+
+revealVideo(v);
+
+}
+
+});
+
+});
+
+v.addEventListener('playing',function(){
+
+if(!canPlayNow(v)){
+
+v.pause();
+
+return;
+
+}
+
+clearRecovery(v);
+
+states.get(v).retries = 0;
+
+revealVideo(v);
+
+});
+
+['waiting','stalled','error'].forEach(function(event){
+
+v.addEventListener(event,function(){
+
+if(!canPlayNow(v)) return;
+
+if(v.readyState < 2){
+
+page.classList.add('buffering');
+
+}
+
+recover(v);
+
+});
+
+});
+
+});
+
+/* EARLY VIDEO BUFFERING BOTH DIRECTIONS */
 
 function warm(index){
 
-  warmImages(index);
-  warmImages(index + 1);
-  warmImages(index - 1);
+warmImages(index);
+warmImages(index + 1);
+warmImages(index - 1);
 
-  warmLinks(index);
-  warmLinks(index + 1);
+warmLinks(index);
+warmLinks(index + 1);
 
-  clearTimeout(warmTimer);
+clearTimeout(warmTimer);
 
-  const distance = slowNetwork() ? 1 : 3;
+const distance = slowNetwork() ? 1 : 4;
 
-  for(
-    let k = Math.max(0,index - 1);
-    k <= Math.min(n - 1,index + distance);
-    k++
-  ){
+const nearby = [];
 
-    if(!videos[k]) continue;
+videos.forEach(function(v,k){
 
-    const mode = (
-      k === index ||
-      (!slowNetwork() && k === index + 1)
-    ) ? 'auto' : 'metadata';
+if(!v) return;
 
-    prepareVideo(videos[k],mode);
+const d = Math.abs(k-index);
 
-  }
+if(d <= distance){
 
-  warmTimer = setTimeout(function(){
-
-    if(document.hidden || navigating) return;
-
-    warmImages(index + 2);
-
-    if(!slowNetwork()){
-
-      warmImages(index + 3);
-
-      for(
-        let k = index + 1;
-        k <= Math.min(n - 1,index + 3);
-        k++
-      ){
-
-        if(videos[k]){
-
-          prepareVideo(videos[k],'auto');
-          break;
-
-        }
-
-      }
-
-    }
-
-  },180);
+nearby.push({v:v,k:k,d:d});
 
 }
 
-/* BACKGROUND VIDEO MANAGEMENT */
+});
+
+nearby.sort(function(a,b){
+
+return a.d-b.d;
+
+});
+
+nearby.forEach(function(item){
+
+const mode = item.d <= 2 ||
+(!slowNetwork() && item.d <= 4)
+? 'auto'
+: 'metadata';
+
+prepareVideo(item.v,mode);
+
+if(item.k !== i){
+
+primeFirstFrame(item.v);
+
+}
+
+});
+
+warmTimer = setTimeout(function(){
+
+if(document.hidden || navigating) return;
+
+warmImages(index + 2);
+warmImages(index - 2);
+
+if(!slowNetwork()){
+
+warmImages(index + 3);
+warmImages(index - 3);
+
+}
+
+},180);
+
+}
+
+/* PAUSE BACKGROUND VIDEOS */
 
 function pauseAll(){
 
-  videos.forEach(function(v){
+videos.forEach(function(v){
 
-    if(!v) return;
+if(!v) return;
 
-    clearRecovery(v);
+clearRecovery(v);
 
-    const s = states.get(v);
+const s = states.get(v);
 
-    s.token++;
-    s.pending = false;
+s.token++;
+s.pending = false;
 
-    v.pause();
+v.pause();
 
-    v.closest('.page').classList.remove('buffering');
+v.closest('.page').classList.remove('buffering');
 
-  });
+});
 
 }
+
+/* MEMORY MANAGEMENT */
 
 function releaseDistantVideos(){
 
-  videos.forEach(function(v,k){
+videos.forEach(function(v,k){
 
-    if(!v || Math.abs(k - i) <= 4) return;
+if(!v || Math.abs(k-i) <= 5) return;
 
-    if(!v.hasAttribute('src')) return;
+if(!v.hasAttribute('src')) return;
 
-    resetVideo(v);
+const s = states.get(v);
 
-    v.removeAttribute('src');
+clearRecovery(v);
 
-    v.preload = 'none';
+s.token++;
+s.pending = false;
+s.restart = true;
 
-    v.load();
+v.pause();
 
-  });
+v.classList.remove('ready');
+
+v.removeAttribute('src');
+
+v.preload = 'none';
+
+v.load();
+
+});
 
 }
 
-/* PAGE CHANGE WITH VIDEO RESTART */
+/* FINISH SWIPE BEFORE STARTING VIDEO */
+
+function finishTransition(token){
+
+if(token !== transitionToken) return;
+
+clearTimeout(transitionTimer);
+
+transitioning = false;
+
+videos.forEach(function(v,k){
+
+if(v && k !== i){
+
+resetOffscreen(v);
+
+}
+
+});
+
+releaseDistantVideos();
+
+playVideo(videos[i]);
+
+}
+
+/* PAGE CHANGE */
 
 function go(index,animate){
 
-  cancelSwipeFrame();
+cancelSwipeFrame();
 
-  index = Math.max(0,Math.min(n - 1,index));
+clearTimeout(transitionTimer);
 
-  if(index !== i){
+const token = ++transitionToken;
 
-    resetVideo(videos[i]);
+index = Math.max(0,Math.min(n-1,index));
 
-    i = index;
+const changed = index !== i;
 
-    resetVideo(videos[i]);
+const moving = animate !== false &&
+Math.abs(currentY() - index * H) > 1;
 
-  }
+transitioning = moving;
 
-  setY(i * H,animate !== false);
+if(changed){
 
-  if(grok){
+leaveVideo(videos[i]);
 
-    grok.classList.toggle(
-      'glow',
-      i === glowIdx
-    );
+i = index;
 
-  }
+const incoming = videos[i];
 
-  warm(i);
+if(incoming){
 
-  releaseDistantVideos();
+const s = states.get(incoming);
 
-  playVideo(videos[i]);
+s.restart = true;
+
+prepareVideo(incoming,'auto');
+
+primeFirstFrame(incoming);
 
 }
 
-/* ANDROID VIEWPORT */
+}
+
+setY(i * H,moving);
+
+if(grok){
+
+grok.classList.toggle('glow',i === glowIdx);
+
+}
+
+warm(i);
+
+if(moving){
+
+transitionTimer = setTimeout(function(){
+
+finishTransition(token);
+
+},SWIPE_MS + 20);
+
+}else{
+
+finishTransition(token);
+
+}
+
+}
+
+/* SYNCHRONIZE WITH ACTUAL TRANSITION */
+
+track.addEventListener('transitionend',function(e){
+
+if(e.target !== track ||
+e.propertyName !== 'transform' ||
+!transitioning ||
+gesture) return;
+
+if(Math.abs(currentY()-i*H) > 2) return;
+
+finishTransition(transitionToken);
+
+});
+
+/* ANDROID 16 VIEWPORT */
 
 function size(){
 
-  resizeFrame = 0;
+resizeFrame = 0;
 
-  const nextH = Math.round(
-    feed.clientHeight || window.innerHeight
-  );
+const nextH = Math.round(
+feed.clientHeight || window.innerHeight
+);
 
-  if(!nextH || nextH === H) return;
+if(!nextH || nextH === H) return;
 
-  cancelSwipeFrame();
+cancelSwipeFrame();
 
-  gesture = null;
+gesture = null;
 
-  H = nextH;
+H = nextH;
 
-  pages.forEach(function(p){
+pages.forEach(function(p){
 
-    p.style.height = H + 'px';
+p.style.height = H + 'px';
 
-  });
+});
 
-  track.style.height = (n * H) + 'px';
+track.style.height = (n * H) + 'px';
 
-  go(i,false);
+go(i,false);
 
 }
 
 function scheduleResize(){
 
-  if(!resizeFrame){
+if(!resizeFrame){
 
-    resizeFrame = requestAnimationFrame(size);
+resizeFrame = requestAnimationFrame(size);
 
-  }
+}
 
 }
 
@@ -1575,20 +1726,22 @@ function scheduleResize(){
 
 function shopCanScroll(dy){
 
-  if(!shop) return false;
+if(!shop) return false;
 
-  if(dy < 0){
-    return shop.scrollTop > 2;
-  }
+if(dy < 0){
 
-  if(dy > 0){
+return shop.scrollTop > 2;
 
-    return shop.scrollTop + shop.clientHeight
-      < shop.scrollHeight - 3;
+}
 
-  }
+if(dy > 0){
 
-  return false;
+return shop.scrollTop + shop.clientHeight
+< shop.scrollHeight - 3;
+
+}
+
+return false;
 
 }
 
@@ -1596,31 +1749,35 @@ function shopCanScroll(dy){
 
 feed.addEventListener('touchstart',function(e){
 
-  if(e.touches.length !== 1){
+if(e.touches.length !== 1){
 
-    gesture = null;
-    go(i,false);
-    return;
+gesture = null;
 
-  }
+go(i,false);
 
-  const t = e.touches[0];
+return;
 
-  suppressClickUntil = 0;
+}
 
-  gesture = {
-    id:t.identifier,
-    x:t.clientX,
-    y:t.clientY,
-    time:performance.now(),
-    start:i,
-    baseY:currentY(),
-    mode:'',
-    insideShop:!!(shop && shop.contains(e.target)),
-    insideAvatars:!!(avatars && avatars.contains(e.target)),
-    shopTop:shop ? shop.scrollTop : 0,
-    avatarLeft:avatars ? avatars.scrollLeft : 0
-  };
+const t = e.touches[0];
+
+suppressClickUntil = 0;
+
+gesture = {
+
+id:t.identifier,
+x:t.clientX,
+y:t.clientY,
+time:performance.now(),
+start:i,
+baseY:currentY(),
+mode:'',
+insideShop:!!(shop && shop.contains(e.target)),
+insideAvatars:!!(avatars && avatars.contains(e.target)),
+shopTop:shop ? shop.scrollTop : 0,
+avatarLeft:avatars ? avatars.scrollLeft : 0
+
+};
 
 },{passive:true});
 
@@ -1628,88 +1785,112 @@ feed.addEventListener('touchstart',function(e){
 
 feed.addEventListener('touchmove',function(e){
 
-  if(!gesture) return;
+if(!gesture) return;
 
-  const t = Array.from(e.touches).find(
-    t => t.identifier === gesture.id
-  );
+const t = Array.from(e.touches).find(
+t => t.identifier === gesture.id
+);
 
-  if(!t) return;
+if(!t) return;
 
-  const dx = gesture.x - t.clientX;
-  const dy = gesture.y - t.clientY;
+const dx = gesture.x - t.clientX;
+const dy = gesture.y - t.clientY;
 
-  if(!gesture.mode){
+if(!gesture.mode){
 
-    if(Math.abs(dx) < 8 && Math.abs(dy) < 8){
-      return;
-    }
+if(Math.abs(dx) < 8 && Math.abs(dy) < 8){
 
-    if(
-      gesture.insideAvatars &&
-      Math.abs(dx) > Math.abs(dy)
-    ){
+return;
 
-      gesture.mode = 'avatars';
+}
 
-    }else if(Math.abs(dx) > Math.abs(dy)){
+if(gesture.insideAvatars &&
+Math.abs(dx) > Math.abs(dy)){
 
-      gesture.mode = 'horizontal';
+gesture.mode = 'avatars';
 
-    }else if(
-      gesture.insideShop &&
-      shopCanScroll(dy)
-    ){
+}else if(Math.abs(dx) > Math.abs(dy)){
 
-      gesture.mode = 'shop';
+gesture.mode = 'horizontal';
 
-    }else{
+}else if(gesture.insideShop &&
+shopCanScroll(dy)){
 
-      gesture.mode = 'feed';
+gesture.mode = 'shop';
 
-      gesture.baseY = currentY();
+}else{
 
-      setY(gesture.baseY,false);
+gesture.mode = 'feed';
 
-    }
+clearTimeout(transitionTimer);
 
-  }
+transitionToken++;
 
-  if(e.cancelable){
-    e.preventDefault();
-  }
+transitioning = true;
 
-  if(gesture.mode === 'avatars'){
+gesture.baseY = currentY();
 
-    avatars.scrollLeft = gesture.avatarLeft + dx;
-    return;
+setY(gesture.baseY,false);
 
-  }
+const nextIndex = Math.max(
+0,
+Math.min(n-1,i+(dy>0?1:-1))
+);
 
-  if(gesture.mode === 'shop'){
+const nextVideo = videos[nextIndex];
 
-    shop.scrollTop = gesture.shopTop + dy;
-    return;
+if(nextVideo){
 
-  }
+prepareVideo(nextVideo,'auto');
 
-  if(gesture.mode !== 'feed') return;
+primeFirstFrame(nextVideo);
 
-  let y = gesture.baseY +
-    Math.max(-H,Math.min(H,dy));
+}
 
-  if(y < 0){
-    y *= .25;
-  }
+}
 
-  if(y > (n - 1) * H){
+}
 
-    y = (n - 1) * H +
-      (y - (n - 1) * H) * .25;
+if(e.cancelable){
 
-  }
+e.preventDefault();
 
-  drawSwipe(y);
+}
+
+if(gesture.mode === 'avatars'){
+
+avatars.scrollLeft = gesture.avatarLeft + dx;
+
+return;
+
+}
+
+if(gesture.mode === 'shop'){
+
+shop.scrollTop = gesture.shopTop + dy;
+
+return;
+
+}
+
+if(gesture.mode !== 'feed') return;
+
+let y = gesture.baseY +
+Math.max(-H,Math.min(H,dy));
+
+if(y < 0){
+
+y *= .25;
+
+}
+
+if(y > (n-1)*H){
+
+y = (n-1)*H + (y-(n-1)*H)*.25;
+
+}
+
+drawSwipe(y);
 
 },{passive:false});
 
@@ -1717,40 +1898,40 @@ feed.addEventListener('touchmove',function(e){
 
 feed.addEventListener('touchend',function(e){
 
-  if(!gesture) return;
+if(!gesture) return;
 
-  const t = Array.from(e.changedTouches).find(
-    t => t.identifier === gesture.id
-  );
+const t = Array.from(e.changedTouches).find(
+t => t.identifier === gesture.id
+);
 
-  if(!t) return;
+if(!t) return;
 
-  const g = gesture;
+const g = gesture;
 
-  gesture = null;
+gesture = null;
 
-  if(!g.mode) return;
+if(!g.mode) return;
 
-  suppressClickUntil = performance.now() + 350;
+suppressClickUntil = performance.now() + 350;
 
-  if(g.mode !== 'feed') return;
+if(g.mode !== 'feed') return;
 
-  const dy = g.y - t.clientY;
+const dy = g.y - t.clientY;
 
-  const dt = Math.max(
-    performance.now() - g.time,1
-  );
+const dt = Math.max(
+performance.now() - g.time,1
+);
 
-  const strong =
-    Math.abs(dy) > 56 ||
-    Math.abs(dy / dt) > .35 ||
-    Math.abs(dy) > H * .12;
+const strong =
+Math.abs(dy) > 56 ||
+Math.abs(dy/dt) > .35 ||
+Math.abs(dy) > H*.12;
 
-  const next = strong
-    ? g.start + (dy > 0 ? 1 : -1)
-    : g.start;
+const next = strong
+? g.start + (dy > 0 ? 1 : -1)
+: g.start;
 
-  go(next,true);
+go(next,true);
 
 },{passive:true});
 
@@ -1758,120 +1939,131 @@ feed.addEventListener('touchend',function(e){
 
 feed.addEventListener('touchcancel',function(){
 
-  if(gesture && gesture.mode){
+if(gesture && gesture.mode){
 
-    suppressClickUntil = performance.now() + 350;
-
-  }
-
-  gesture = null;
-
-  go(i,true);
-
-},{passive:true});
-
-/* FAST NATIVE EXTERNAL LINKS */
-
-document.addEventListener('click',function(e){
-
-  if(
-    e.detail !== 0 &&
-    performance.now() < suppressClickUntil &&
-    feed.contains(e.target)
-  ){
-
-    e.preventDefault();
-    e.stopPropagation();
-    return;
-
-  }
-
-  const anchor = e.target.closest
-    ? e.target.closest('a[href]')
-    : null;
-
-  if(!anchor){
-
-    playVideo(videos[i]);
-    return;
-
-  }
-
-  if(!/^https?:/i.test(anchor.href)) return;
-
-  preconnect(anchor.href);
-
-  navigating = true;
-
-  clearTimeout(warmTimer);
-  clearTimeout(navigationTimer);
-
-  pauseAll();
-
-  gesture = null;
-
-  navigationTimer = setTimeout(function(){
-
-    if(!document.hidden){
-
-      navigating = false;
-
-      warm(i);
-
-      playVideo(videos[i]);
-
-    }
-
-  },1200);
-
-},true);
-
-/* RETURN TO ORIGINAL ADVERTISEMENT */
-
-function resumeFeed(){
-
-  navigating = false;
-
-  gesture = null;
-
-  suppressClickUntil = 0;
-
-  clearTimeout(navigationTimer);
-
-  size();
-
-  setY(i * H,false);
-
-  warm(i);
-
-  playVideo(videos[i]);
+suppressClickUntil = performance.now() + 350;
 
 }
 
-document.addEventListener(
-  'visibilitychange',
-  function(){
+gesture = null;
 
-    if(document.hidden){
+go(i,true);
 
-      clearTimeout(warmTimer);
+},{passive:true});
 
-      pauseAll();
+/* FAST NATIVE LINKS */
 
-    }else{
+document.addEventListener('click',function(e){
 
-      resumeFeed();
+if(e.detail !== 0 &&
+performance.now() < suppressClickUntil &&
+feed.contains(e.target)){
 
-    }
+e.preventDefault();
 
-  }
-);
+e.stopPropagation();
+
+return;
+
+}
+
+const anchor = e.target.closest
+? e.target.closest('a[href]')
+: null;
+
+if(!anchor){
+
+playVideo(videos[i]);
+
+return;
+
+}
+
+if(!/^https?:/i.test(anchor.href)) return;
+
+preconnect(anchor.href);
+
+navigating = true;
+
+clearTimeout(warmTimer);
+clearTimeout(navigationTimer);
+
+pauseAll();
+
+gesture = null;
+
+navigationTimer = setTimeout(function(){
+
+if(!document.hidden){
+
+navigating = false;
+
+warm(i);
+
+playVideo(videos[i]);
+
+}
+
+},1200);
+
+},true);
+
+/* RETURN TO ORIGINAL AD */
+
+function resumeFeed(){
+
+navigating = false;
+
+gesture = null;
+
+suppressClickUntil = 0;
+
+clearTimeout(navigationTimer);
+clearTimeout(transitionTimer);
+
+transitionToken++;
+
+transitioning = false;
+
+size();
+
+setY(i * H,false);
+
+warm(i);
+
+playVideo(videos[i]);
+
+}
+
+document.addEventListener('visibilitychange',function(){
+
+if(document.hidden){
+
+clearTimeout(warmTimer);
+clearTimeout(transitionTimer);
+
+transitionToken++;
+
+transitioning = false;
+
+pauseAll();
+
+}else{
+
+resumeFeed();
+
+}
+
+});
 
 window.addEventListener('pagehide',function(){
 
-  clearTimeout(warmTimer);
+clearTimeout(warmTimer);
+clearTimeout(transitionTimer);
 
-  pauseAll();
+transitionToken++;
+
+pauseAll();
 
 });
 
@@ -1879,33 +2071,33 @@ window.addEventListener('pageshow',resumeFeed);
 
 window.addEventListener('focus',function(){
 
-  if(!document.hidden && navigating){
+if(!document.hidden && navigating){
 
-    resumeFeed();
+resumeFeed();
 
-  }
+}
 
 });
 
-window.addEventListener(
-  'resize',
-  scheduleResize,
-  {passive:true}
-);
+window.addEventListener('resize',scheduleResize,{
+
+passive:true
+
+});
 
 if(window.visualViewport){
 
-  window.visualViewport.addEventListener(
-    'resize',
-    scheduleResize,
-    {passive:true}
-  );
+window.visualViewport.addEventListener(
+'resize',
+scheduleResize,
+{passive:true}
+);
 
 }
 
 window.addEventListener(
-  'orientationchange',
-  scheduleResize
+'orientationchange',
+scheduleResize
 );
 
 /* INITIALIZE FISSHHFILET */
@@ -1916,18 +2108,15 @@ const opening = document.querySelector('.opening');
 
 if(opening){
 
-  opening.addEventListener(
-    'animationend',
-    function(e){
+opening.addEventListener('animationend',function(e){
 
-      if(e.animationName === 'openingOut'){
+if(e.animationName === 'openingOut'){
 
-        opening.remove();
+opening.remove();
 
-      }
+}
 
-    }
-  );
+});
 
 }
 
