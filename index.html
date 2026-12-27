@@ -6,7 +6,6 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="theme-color" content="#000000">
 <meta name="color-scheme" content="dark">
-
 <title>fisshhfilet.github.io</title>
 
 <link rel="preload" as="image" href="hakrs.jpg" fetchpriority="high">
@@ -21,6 +20,7 @@
 <link rel="preconnect" href="https://www.instagram.com">
 
 <style>
+
 *{margin:0;padding:0;box-sizing:border-box}
 
 html,body{
@@ -63,7 +63,9 @@ overflow:hidden;
 flex-shrink:0;
 }
 
-.page > img,.page > video,.betty img{
+.page > img,
+.page > video,
+.betty img{
 width:100%;
 height:100%;
 object-fit:contain;
@@ -75,7 +77,11 @@ pointer-events:none;
 
 .page.white-bg{background:#fff}
 .page.white-bg img{background:#fff}
-.betty{width:100%;height:100%;}
+
+.betty{
+width:100%;
+height:100%;
+}
 
 .tap{
 position:absolute;
@@ -91,8 +97,6 @@ background:transparent;
 outline:none;
 }
 
-/* ORIGINAL OPENING */
-
 .opening{
 position:fixed;
 inset:0;
@@ -101,7 +105,7 @@ display:flex;
 align-items:center;
 justify-content:center;
 z-index:9999;
-pointer-events:auto;
+pointer-events:none;
 opacity:1;
 visibility:visible;
 animation:openingOut .7s ease 2.8s forwards;
@@ -213,8 +217,6 @@ object-position:center center;
 display:block;
 background:#000;
 }
-
-/* ORIGINAL SHOP */
 
 .shop{
 width:100%;
@@ -436,8 +438,6 @@ gap:38px;
 text-align:center;
 }
 
-/* ORIGINAL GROK BUBBLE */
-
 .grok-bubble{
 position:fixed;
 right:14px;
@@ -497,10 +497,12 @@ animation:grokPulse 1.6s ease-out infinite;
 
 @keyframes grokGlow{
 0%,100%{
-box-shadow:0 0 8px 2px rgba(255,255,255,.35),0 6px 22px rgba(0,0,0,.6)
+box-shadow:0 0 8px 2px rgba(255,255,255,.35),
+0 6px 22px rgba(0,0,0,.6)
 }
 50%{
-box-shadow:0 0 26px 9px rgba(255,255,255,.85),0 6px 22px rgba(0,0,0,.6)
+box-shadow:0 0 26px 9px rgba(255,255,255,.85),
+0 6px 22px rgba(0,0,0,.6)
 }
 }
 
@@ -514,14 +516,14 @@ box-shadow:0 0 26px 9px rgba(255,255,255,.85),0 6px 22px rgba(0,0,0,.6)
 100%{transform:scale(1.6);opacity:0}
 }
 
-/* ANDROID 15 */
-
 html,body,#feed{
 overscroll-behavior:none;
 color-scheme:dark;
 }
 
-#feed{overflow:clip}
+#feed{
+overflow:clip;
+}
 
 #track{
 height:100%;
@@ -533,9 +535,21 @@ height:var(--page-height,100dvh);
 visibility:hidden;
 }
 
-.page.near{visibility:visible}
-.page:not(.current){pointer-events:none}
-.opening[hidden]{display:none}
+.page.near{
+visibility:visible;
+}
+
+.page:not(.current){
+pointer-events:none;
+}
+
+.opening[hidden]{
+display:none;
+}
+
+.opening{
+pointer-events:auto;
+}
 
 a,button{
 -webkit-tap-highlight-color:transparent;
@@ -555,9 +569,10 @@ touch-action:manipulation;
 
 <div id="track">
 
-<!-- PAGE 1: INSTAGRAM CAMERA -->
+<!-- HAKRs -->
 
 <section class="page">
+
 <img src="hakrs.jpg" width="1080" height="1920" alt="HAKRs.shop" fetchpriority="high">
 
 <a class="tap"
@@ -565,43 +580,55 @@ href="https://www.instagram.com/hakrs.shop?stkn=MWhxYjhwaDAzamp5aw=="
 target="_self"
 rel="noopener noreferrer"
 aria-label="Open website"></a>
+
 </section>
 
-<!-- PAGE 2 -->
+<!-- BETTY -->
 
 <section class="page">
+
 <div class="betty">
 <img src="betty.jpg" width="1080" height="1920" alt="Betty Top 10" decoding="async">
 </div>
+
 </section>
 
-<!-- PAGE 3 -->
+<!-- WA!STA -->
 
 <section class="page">
+
 <img src="waista.jpg" width="1080" height="1920" alt="" loading="lazy" decoding="async">
+
 </section>
 
-<!-- PAGE 4 -->
+<!-- YO GROK -->
 
 <section class="page" data-grok-glow>
+
 <img src="Yogrok.jpg" width="1080" height="2340" alt="yo grok" loading="lazy" decoding="async">
+
 </section>
 
-<!-- PAGE 5 -->
+<!-- LO-DON' LEMON DELI -->
 
 <section class="page">
+
 <img src="lodondeli.jpg" width="1080" height="1920" alt="LO-DON' LEMON inside the deli" loading="lazy" decoding="async">
+
 </section>
 
-<!-- PAGE 6 -->
+<!-- LO-DON' LEMON STOREFRONT -->
 
 <section class="page">
+
 <img src="lodon.jpg" width="1080" height="1920" alt="LO-DON' Lemon storefront" loading="lazy" decoding="async">
+
 </section>
 
-<!-- PAGE 7 -->
+<!-- SHARKBAIT -->
 
 <section class="page">
+
 <img src="Sharkbait.jpg" width="1080" height="1920" alt="" loading="lazy" decoding="async">
 
 <a class="tap"
@@ -609,51 +636,66 @@ href="https://naturalcatchtuna.com/"
 target="_self"
 rel="noopener noreferrer"
 aria-label="Open website"></a>
+
 </section>
 
-<!-- PAGE 8 -->
+<!-- REDFRIES -->
 
 <section class="page">
+
 <img src="redfries.jpg" width="1080" height="1920" alt="" loading="lazy" decoding="async">
+
 </section>
 
-<!-- PAGE 9 -->
+<!-- SEPHORA VIDEO -->
 
 <section class="page">
+
 <video muted loop playsinline webkit-playsinline preload="none" data-src="Sephora.mp4"></video>
+
 </section>
 
-<!-- PAGE 10 -->
+<!-- THREADS MAIN -->
 
 <section class="page">
+
 <img src="thrmain.jpg" width="1080" height="1920" alt="" loading="lazy" decoding="async">
+
 </section>
 
-<!-- PAGE 11 -->
+<!-- THREADS FEED -->
 
 <section class="page">
+
 <img src="thrfeed.jpg" width="1080" height="1920" alt="" loading="lazy" decoding="async">
+
 </section>
 
-<!-- PAGE 12 -->
+<!-- HAKRS FLIP LIVE PHOTO -->
 
 <section class="page">
+
 <img src="Hakrs-live_flippa.jpg" width="1080" height="1920" alt="HAKRS FLIP LIVE" loading="lazy" decoding="async">
+
 </section>
 
-<!-- PAGE 13 -->
+<!-- QR WARE -->
 
 <section class="page">
+
 <img src="qr-ware.jpg" width="1080" height="1920" alt="" loading="lazy" decoding="async">
+
 </section>
 
-<!-- PAGE 14 -->
+<!-- HAKRS FLIP LIVE VIDEO -->
 
 <section class="page">
+
 <video muted loop playsinline webkit-playsinline preload="none" data-src="hakrs-flip-live.mp4"></video>
+
 </section>
 
-<!-- PAGE 15: ORIGINAL SHOP -->
+<!-- SHOP -->
 
 <section class="page" style="background:#000">
 
@@ -666,81 +708,107 @@ href="https://www.sephora.com/"
 target="_self"
 rel="noopener noreferrer"
 aria-label="Open Sephora">
+
 <div class="c">
 <img src="sephora.jpg" width="104" height="104" alt="" loading="lazy" decoding="async">
 </div>
+
 <i>SEPHORA</i>
+
 </a>
 
 <a class="av"
 href="https://www.sephora.com/"
 target="_self"
 rel="noopener noreferrer">
+
 <div class="c">
 <img src="betty.jpg" width="104" height="104" alt="" loading="lazy" decoding="async">
 </div>
+
 <i>HOST</i>
+
 </a>
 
 <a class="av"
 href="https://www.sephora.com/"
 target="_self"
 rel="noopener noreferrer">
+
 <div class="c">
 <img src="waista.jpg" width="104" height="104" alt="" loading="lazy" decoding="async">
 </div>
+
 <i>HOME</i>
+
 </a>
 
 <a class="av"
 href="https://www.sephora.com/"
 target="_self"
 rel="noopener noreferrer">
+
 <div class="c">
 <img src="qr-ware.jpg" width="104" height="104" alt="" loading="lazy" decoding="async">
 </div>
+
 <i>PM</i>
+
 </a>
 
 <a class="av"
 href="https://www.sephora.com/"
 target="_self"
 rel="noopener noreferrer">
+
 <div class="c">
 <img src="Sharkbait.jpg" width="104" height="104" alt="" loading="lazy" decoding="async">
 </div>
+
 <i>FD</i>
+
 </a>
 
 <a class="av"
 href="https://www.sephora.com/"
 target="_self"
 rel="noopener noreferrer">
+
 <div class="c">
 <img src="hakrs-pier-flip-clean.jpg" width="104" height="104" alt="" loading="lazy" decoding="async">
 </div>
+
 <i>GD</i>
+
 </a>
 
 <a class="av"
 href="https://www.sephora.com/"
 target="_self"
 rel="noopener noreferrer">
+
 <div class="c">
 <img src="adults-only-beach.jpg" width="104" height="104" alt="" loading="lazy" decoding="async">
 </div>
+
 <i>ED</i>
+
 </a>
 
 </div>
 
 <div class="toggle">
+
 <button>SHARK • ARCHIVE 5/9</button>
+
 <button class="on">FLIPPED • HAKRs 4/9</button>
+
 </div>
 
 <div class="img">
+
 <img src="hakrs-pier-flip-clean.jpg" width="800" height="500" alt="" loading="lazy" decoding="async">
+
 </div>
 
 <div class="swipe">SWIPE UP</div>
@@ -784,28 +852,36 @@ SHARK IS LIVE — TAP TO FLIP CARDS 4/4 04/09
 <div style="width:34px;height:34px;border-radius:50%;background:#ff7a00;display:flex;align-items:center;justify-content:center;color:#fff">♥</div>
 
 </div>
+
 </div>
+
 </section>
 
-<!-- PAGE 16: CASTLE -->
+<!-- HAKRS CASTLE -->
 
 <section class="page">
+
 <img src="hakrscastle.jpg" width="1024" height="1536" alt="HAKRs Castle" loading="lazy" decoding="async">
+
 </section>
 
-<!-- PAGE 17: MCDONALDS -->
+<!-- WA!STA QUESTION -->
 
 <section class="page">
+
 <img src="waista-question.jpg" width="1080" height="1920" alt="" loading="lazy" decoding="async">
+
 </section>
 
-<!-- PAGE 18 -->
+<!-- HERSHEY VIDEO -->
 
 <section class="page">
+
 <video muted loop playsinline webkit-playsinline preload="none" data-src="Hershey.mp4"></video>
+
 </section>
 
-<!-- PAGE 19 -->
+<!-- KALSHI -->
 
 <section class="page">
 
@@ -819,19 +895,23 @@ aria-label="Open website"></a>
 
 </section>
 
-<!-- PAGE 20 -->
+<!-- FOUND IN THE WILD -->
 
 <section class="page">
+
 <img src="found-in-the-wild.jpg" width="1024" height="1536" alt="JACKPOT — Found in the Wild" loading="lazy" decoding="async">
+
 </section>
 
-<!-- PAGE 21 -->
+<!-- ADULTS ONLY -->
 
 <section class="page">
+
 <img src="adults-only-beach.jpg" width="1080" height="1920" alt="" loading="lazy" decoding="async">
+
 </section>
 
-<!-- PAGE 22 -->
+<!-- PRIVATE ACCESS -->
 
 <section class="page final" style="background:#000">
 
@@ -852,6 +932,8 @@ MEMBERS ONLY
 </div>
 </div>
 
+<!-- ORIGINAL GROK BUBBLE -->
+
 <a class="grok-bubble"
 href="https://grok.com"
 target="_self"
@@ -859,24 +941,30 @@ rel="noopener noreferrer"
 aria-label="Open Grok">
 
 <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round">
+
 <circle cx="12" cy="12" r="8"/>
+
 <path d="M7 17 L18 6"/>
+
 </svg>
 
 </a>
 
 <script>
+
 (()=>{
 
 "use strict";
 
 const feed=document.getElementById("feed");
 const track=document.getElementById("track");
+
 const pages=[...track.querySelectorAll(".page")];
 const N=pages.length;
 
 const shop=document.querySelector(".shop");
 const avatars=document.querySelector(".avatars");
+
 const grok=document.querySelector(".grok-bubble");
 const opening=document.querySelector(".opening");
 
@@ -902,15 +990,7 @@ const origins=new Set([
 "https://www.instagram.com"
 ]);
 
-/* ORIGINAL REFRESH SETTINGS */
-
-const nav=performance.getEntriesByType("navigation")[0];
-
-const returning=nav
-?nav.type==="back_forward"
-:!!(performance.navigation&&performance.navigation.type===2);
-
-const saved=returning&&history.state&&history.state.fisshhfilet;
+let saved=history.state&&history.state.fisshhfilet;
 
 let i=clamp(
 saved&&Number.isInteger(saved.page)?saved.page:0,
@@ -930,22 +1010,23 @@ try{
 history.scrollRestoration="manual";
 }catch(e){}
 
-/* PLAY OPENING EVERY REFRESH */
+/* OPENING ONCE PER SESSION */
 
-opening.hidden=!!saved;
+try{
 
-if(!saved){
-shop.scrollTop=0;
-avatars.scrollLeft=0;
-}
-
-opening.addEventListener("animationend",e=>{
-if(e.target===opening&&e.animationName==="openingOut"){
+if(sessionStorage.getItem("fisshhfilet-intro")){
 opening.hidden=true;
+}else{
+sessionStorage.setItem("fisshhfilet-intro","1");
 }
-});
 
-/* REMEMBER PAGE ONLY FOR RETURN NAVIGATION */
+}catch(e){
+if(saved)opening.hidden=true;
+}
+
+if(saved)opening.hidden=true;
+
+/* REMEMBER EXACT PAGE */
 
 function remember(){
 
@@ -964,7 +1045,7 @@ avatars:avatars.scrollLeft
 
 }
 
-/* FAST WEBSITE CONNECTIONS */
+/* FAST EXTERNAL CONNECTIONS */
 
 function connect(a){
 
@@ -995,13 +1076,17 @@ function prepare(v,mode){
 
 if(!v)return;
 
-if(v.preload!=="auto")v.preload=mode;
+if(v.preload!=="auto"){
+v.preload=mode;
+}
 
-if(!v.hasAttribute("src"))v.src=v.dataset.src;
+if(!v.hasAttribute("src")){
+v.src=v.dataset.src;
+}
 
 }
 
-/* LOAD NEARBY ADS */
+/* SMART IMAGE AND VIDEO PRELOADING */
 
 function warm(){
 
@@ -1012,7 +1097,6 @@ pages.forEach((p,k)=>{
 const d=Math.abs(k-i);
 
 p.classList.toggle("near",d<=distance);
-
 p.classList.toggle("current",k===i);
 
 p.inert=k!==i;
@@ -1023,16 +1107,18 @@ p.querySelectorAll("img[loading=lazy]").forEach(img=>{
 
 img.loading="eager";
 
-if(d===0)img.fetchPriority="high";
+if(d===0){
+img.fetchPriority="high";
+}
 
 });
 
-if(d<=1)p.querySelectorAll("a[href]").forEach(connect);
+if(d<=1){
+p.querySelectorAll("a[href]").forEach(connect);
+}
 
 if(k!==i&&d===1){
-
 prepare(videos[k],slow()?"metadata":"auto");
-
 }
 
 });
@@ -1041,17 +1127,17 @@ if(i===glow)connect(grok);
 
 }
 
-/* VIDEO CONTROL */
+/* PAUSE BACKGROUND VIDEOS */
 
 function pauseAll(){
 
 videos.forEach(v=>{
-
 if(v&&!v.paused)v.pause();
-
 });
 
 }
+
+/* PLAY CURRENT VIDEO ONLY */
 
 function play(){
 
@@ -1066,11 +1152,13 @@ prepare(v,"auto");
 v.muted=true;
 v.playsInline=true;
 
-if(v.paused)v.play().catch(()=>{});
+if(v.paused){
+v.play().catch(()=>{});
+}
 
 }
 
-/* SMOOTH MOVEMENT */
+/* SMOOTH SWIPE RENDERING */
 
 function stopFrame(){
 
@@ -1110,6 +1198,8 @@ track.style.transform=
 
 }
 
+/* PREVENT JUMPING BETWEEN SWIPES */
+
 function renderedY(){
 
 const t=getComputedStyle(track).transform;
@@ -1120,7 +1210,7 @@ return t==="none"
 
 }
 
-/* ONE PAGE PER SWIPE */
+/* GO TO PAGE */
 
 function go(next,animate){
 
@@ -1133,9 +1223,9 @@ if(next!==i&&old){
 old.pause();
 
 if(old.readyState>0){
-
-try{old.currentTime=0}catch(e){}
-
+try{
+old.currentTime=0;
+}catch(e){}
 }
 
 }
@@ -1154,7 +1244,7 @@ remember();
 
 }
 
-/* STABLE SCREEN SIZE */
+/* STABLE ANDROID VIEWPORT – original height logic (no cut-off) */
 
 function size(){
 
@@ -1193,14 +1283,12 @@ restoreShop=false;
 function scheduleSize(){
 
 if(!resizeFrame){
-
 resizeFrame=requestAnimationFrame(size);
-
 }
 
 }
 
-/* ORIGINAL SHOP SCROLL */
+/* SHOP SCROLL CONTROL */
 
 function shopCanScroll(dy){
 
@@ -1223,9 +1311,7 @@ const a=g;
 g=null;
 
 if(a.mode){
-
 blocked=performance.now()+350;
-
 }
 
 if(a.mode==="feed"){
@@ -1277,8 +1363,6 @@ scheduleSize();
 
 document.addEventListener("touchstart",e=>{
 
-if(opening.contains(e.target))return;
-
 if(e.touches.length!==1){
 
 finishGesture(true);
@@ -1323,7 +1407,7 @@ avatarLeft:avatars.scrollLeft
 
 },{passive:true});
 
-/* SMOOTH TOUCH MOVEMENT */
+/* TOUCH MOVE */
 
 document.addEventListener("touchmove",e=>{
 
@@ -1389,19 +1473,27 @@ if(g.mode!=="feed")return;
 
 let y=g.base+clamp(dy,-H,H);
 
-y=clamp(y,(g.start-1)*H,(g.start+1)*H);
+y=clamp(
+y,
+(g.start-1)*H,
+(g.start+1)*H
+);
 
 if(y<0)y*=.22;
 
 const end=(N-1)*H;
 
-if(y>end)y=end+(y-end)*.22;
+if(y>end){
+
+y=end+(y-end)*.22;
+
+}
 
 draw(y);
 
 },{passive:false});
 
-/* TOUCH END */
+/* ONE PAGE PER SWIPE */
 
 document.addEventListener("touchend",e=>{
 
@@ -1415,13 +1507,15 @@ if(t)finishGesture(false,t);
 
 },{passive:true});
 
+/* TOUCH CANCEL */
+
 document.addEventListener("touchcancel",()=>{
 
 finishGesture(true);
 
 },{passive:true});
 
-/* FAST EXTERNAL CLICKS */
+/* FAST CLICKS – force exact snap before leaving (fixes bottom leak) */
 
 document.addEventListener("click",e=>{
 
@@ -1456,6 +1550,10 @@ return;
 
 }
 
+/* critical: lock current page so nothing peeks from bottom */
+setY(i*H,false);
+track.getBoundingClientRect();
+
 remember();
 
 connect(a);
@@ -1470,7 +1568,7 @@ play();
 
 },true);
 
-/* RETURN TO THE SAME AD */
+/* RETURN TO THE EXACT SAME AD – hard, flicker-free restore */
 
 function settle(){
 
@@ -1482,7 +1580,12 @@ stopFrame();
 
 size();
 
-setY(i*H,false);
+/* hard snap – no transition */
+track.style.transition="none";
+track.style.transform="translate3d(0,"+(-i*H)+"px,0)";
+
+/* force the browser to paint the correct frame */
+void track.offsetHeight;
 
 warm();
 
@@ -1492,7 +1595,7 @@ play();
 
 }
 
-/* BACKGROUND AND RETURN SETTINGS */
+/* BACKGROUND MANAGEMENT */
 
 document.addEventListener("visibilitychange",()=>{
 
@@ -1520,7 +1623,7 @@ pauseAll();
 
 window.addEventListener("pageshow",settle);
 
-/* SCREEN RESIZE */
+/* VIEWPORT RESIZE */
 
 window.addEventListener(
 "resize",
@@ -1537,8 +1640,6 @@ scheduleSize,
 /* KEYBOARD NAVIGATION */
 
 window.addEventListener("keydown",e=>{
-
-if(!opening.hidden)return;
 
 if(e.target.closest("a,button,input,textarea,select"))return;
 
@@ -1557,7 +1658,7 @@ go(i+(/Down$/.test(e.key)?1:-1),true);
 
 });
 
-/* START APP */
+/* INITIALIZE */
 
 size();
 
@@ -1574,5 +1675,6 @@ remember();
 })();
 
 </script>
+
 </body>
 </html>
