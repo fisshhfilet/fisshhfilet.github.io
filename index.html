@@ -29,6 +29,7 @@ try{
 <link rel="dns-prefetch" href="//naturalcatchtuna.com">
 <link rel="dns-prefetch" href="//kalshi.com">
 <link rel="dns-prefetch" href="//grok.com">
+<link rel="dns-prefetch" href="//www.hollywoodreporter.com">
 <link rel="preconnect" href="https://www.instagram.com">
 
 <style>
@@ -107,6 +108,63 @@ background:transparent;
 .tap:active,.tap:focus{
 background:transparent;
 outline:none;
+}
+
+/* THRFEED INVISIBLE CLICK AREA */
+
+.article-tap{
+display:none;
+position:absolute;
+z-index:5;
+background:transparent;
+border:0;
+outline:none;
+cursor:pointer;
+touch-action:manipulation;
+-webkit-tap-highlight-color:transparent;
+}
+
+.article-tap.ready{
+display:block;
+}
+
+.article-tap:active,
+.article-tap:focus{
+background:transparent;
+outline:none;
+}
+
+/* SMOOTH LINK TRANSITIONS */
+
+#link-transition{
+position:fixed;
+inset:0;
+z-index:10000;
+background:#000;
+opacity:0;
+visibility:hidden;
+pointer-events:none;
+transition:
+opacity 130ms ease,
+visibility 0s linear 130ms;
+}
+
+#link-transition.active,
+html.returning #link-transition{
+opacity:1;
+visibility:visible;
+pointer-events:auto;
+transition:
+opacity 110ms ease,
+visibility 0s;
+}
+
+@media(prefers-reduced-motion:reduce){
+
+#link-transition{
+transition:none!important;
+}
+
 }
 
 /* ORIGINAL OPENING */
@@ -534,7 +592,7 @@ box-shadow:0 0 26px 9px rgba(255,255,255,.85),
 100%{transform:scale(1.6);opacity:0}
 }
 
-/* ANDROID 15 FULL-SCREEN PAGE CONTROL */
+/* ANDROID FULL-SCREEN PAGE CONTROL */
 
 html,body,#feed{
 overscroll-behavior:none;
@@ -604,7 +662,9 @@ touch-action:manipulation;
 <div id="feed">
 
 <div class="opening">
+
 <span>@fisshhfilet</span>
+
 </div>
 
 <div id="track">
@@ -613,7 +673,11 @@ touch-action:manipulation;
 
 <section class="page">
 
-<img src="hakrs.jpg" width="1080" height="1920" alt="HAKRs.shop" fetchpriority="high">
+<img src="hakrs.jpg"
+width="1080"
+height="1920"
+alt="HAKRs.shop"
+fetchpriority="high">
 
 <a class="tap"
 href="https://www.instagram.com/hakrs.shop?stkn=MWhxYjhwaDAzamp5aw=="
@@ -629,7 +693,11 @@ aria-label="Open website"></a>
 
 <div class="betty">
 
-<img src="betty.jpg" width="1080" height="1920" alt="Betty Top 10" decoding="async">
+<img src="betty.jpg"
+width="1080"
+height="1920"
+alt="Betty Top 10"
+decoding="async">
 
 </div>
 
@@ -639,7 +707,12 @@ aria-label="Open website"></a>
 
 <section class="page">
 
-<img src="waista.jpg" width="1080" height="1920" alt="" loading="lazy" decoding="async">
+<img src="waista.jpg"
+width="1080"
+height="1920"
+alt=""
+loading="lazy"
+decoding="async">
 
 </section>
 
@@ -647,7 +720,12 @@ aria-label="Open website"></a>
 
 <section class="page" data-grok-glow>
 
-<img src="Yogrok.jpg" width="1080" height="2340" alt="yo grok" loading="lazy" decoding="async">
+<img src="Yogrok.jpg"
+width="1080"
+height="2340"
+alt="yo grok"
+loading="lazy"
+decoding="async">
 
 </section>
 
@@ -655,7 +733,12 @@ aria-label="Open website"></a>
 
 <section class="page">
 
-<img src="lodondeli.jpg" width="1080" height="1920" alt="LO-DON' LEMON inside the deli" loading="lazy" decoding="async">
+<img src="lodondeli.jpg"
+width="1080"
+height="1920"
+alt="LO-DON' LEMON inside the deli"
+loading="lazy"
+decoding="async">
 
 </section>
 
@@ -663,7 +746,12 @@ aria-label="Open website"></a>
 
 <section class="page">
 
-<img src="lodon.jpg" width="1080" height="1920" alt="LO-DON' Lemon storefront" loading="lazy" decoding="async">
+<img src="lodon.jpg"
+width="1080"
+height="1920"
+alt="LO-DON' Lemon storefront"
+loading="lazy"
+decoding="async">
 
 </section>
 
@@ -671,7 +759,12 @@ aria-label="Open website"></a>
 
 <section class="page">
 
-<img src="Sharkbait.jpg" width="1080" height="1920" alt="" loading="lazy" decoding="async">
+<img src="Sharkbait.jpg"
+width="1080"
+height="1920"
+alt=""
+loading="lazy"
+decoding="async">
 
 <a class="tap"
 href="https://naturalcatchtuna.com/"
@@ -685,7 +778,12 @@ aria-label="Open website"></a>
 
 <section class="page">
 
-<img src="redfries.jpg" width="1080" height="1920" alt="" loading="lazy" decoding="async">
+<img src="redfries.jpg"
+width="1080"
+height="1920"
+alt=""
+loading="lazy"
+decoding="async">
 
 </section>
 
@@ -693,7 +791,13 @@ aria-label="Open website"></a>
 
 <section class="page">
 
-<video muted loop playsinline webkit-playsinline preload="none" data-src="Sephora.mp4"></video>
+<video
+muted
+loop
+playsinline
+webkit-playsinline
+preload="none"
+data-src="Sephora.mp4"></video>
 
 </section>
 
@@ -701,15 +805,33 @@ aria-label="Open website"></a>
 
 <section class="page">
 
-<img src="thrmain.jpg" width="1080" height="1920" alt="" loading="lazy" decoding="async">
+<img src="thrmain.jpg"
+width="1080"
+height="1920"
+alt=""
+loading="lazy"
+decoding="async">
 
 </section>
 
 <!-- PAGE 11: THREADS FEED -->
 
-<section class="page">
+<section class="page" id="thrfeed-page">
 
-<img src="thrfeed.jpg" width="1080" height="1920" alt="" loading="lazy" decoding="async">
+<img id="thrfeed-image"
+src="thrfeed.jpg"
+width="1024"
+height="1536"
+alt="The Hollywood Reporter"
+loading="lazy"
+decoding="async">
+
+<a id="thrfeed-link"
+class="article-tap"
+href="https://www.hollywoodreporter.com/"
+target="_self"
+rel="noopener noreferrer"
+aria-label="Open The Hollywood Reporter"></a>
 
 </section>
 
@@ -717,7 +839,12 @@ aria-label="Open website"></a>
 
 <section class="page">
 
-<img src="Hakrs-live_flippa.jpg" width="1080" height="1920" alt="HAKRS FLIP LIVE" loading="lazy" decoding="async">
+<img src="Hakrs-live_flippa.jpg"
+width="1080"
+height="1920"
+alt="HAKRS FLIP LIVE"
+loading="lazy"
+decoding="async">
 
 </section>
 
@@ -725,7 +852,12 @@ aria-label="Open website"></a>
 
 <section class="page">
 
-<img src="qr-ware.jpg" width="1080" height="1920" alt="" loading="lazy" decoding="async">
+<img src="qr-ware.jpg"
+width="1080"
+height="1920"
+alt=""
+loading="lazy"
+decoding="async">
 
 </section>
 
@@ -733,7 +865,13 @@ aria-label="Open website"></a>
 
 <section class="page">
 
-<video muted loop playsinline webkit-playsinline preload="none" data-src="hakrs-flip-live.mp4"></video>
+<video
+muted
+loop
+playsinline
+webkit-playsinline
+preload="none"
+data-src="hakrs-flip-live.mp4"></video>
 
 </section>
 
@@ -753,7 +891,12 @@ aria-label="Open Sephora">
 
 <div class="c">
 
-<img src="sephora.jpg" width="104" height="104" alt="" loading="lazy" decoding="async">
+<img src="sephora.jpg"
+width="104"
+height="104"
+alt=""
+loading="lazy"
+decoding="async">
 
 </div>
 
@@ -768,7 +911,12 @@ rel="noopener noreferrer">
 
 <div class="c">
 
-<img src="betty.jpg" width="104" height="104" alt="" loading="lazy" decoding="async">
+<img src="betty.jpg"
+width="104"
+height="104"
+alt=""
+loading="lazy"
+decoding="async">
 
 </div>
 
@@ -783,7 +931,12 @@ rel="noopener noreferrer">
 
 <div class="c">
 
-<img src="waista.jpg" width="104" height="104" alt="" loading="lazy" decoding="async">
+<img src="waista.jpg"
+width="104"
+height="104"
+alt=""
+loading="lazy"
+decoding="async">
 
 </div>
 
@@ -798,7 +951,12 @@ rel="noopener noreferrer">
 
 <div class="c">
 
-<img src="qr-ware.jpg" width="104" height="104" alt="" loading="lazy" decoding="async">
+<img src="qr-ware.jpg"
+width="104"
+height="104"
+alt=""
+loading="lazy"
+decoding="async">
 
 </div>
 
@@ -813,7 +971,12 @@ rel="noopener noreferrer">
 
 <div class="c">
 
-<img src="Sharkbait.jpg" width="104" height="104" alt="" loading="lazy" decoding="async">
+<img src="Sharkbait.jpg"
+width="104"
+height="104"
+alt=""
+loading="lazy"
+decoding="async">
 
 </div>
 
@@ -828,7 +991,12 @@ rel="noopener noreferrer">
 
 <div class="c">
 
-<img src="hakrs-pier-flip-clean.jpg" width="104" height="104" alt="" loading="lazy" decoding="async">
+<img src="hakrs-pier-flip-clean.jpg"
+width="104"
+height="104"
+alt=""
+loading="lazy"
+decoding="async">
 
 </div>
 
@@ -843,7 +1011,12 @@ rel="noopener noreferrer">
 
 <div class="c">
 
-<img src="adults-only-beach.jpg" width="104" height="104" alt="" loading="lazy" decoding="async">
+<img src="adults-only-beach.jpg"
+width="104"
+height="104"
+alt=""
+loading="lazy"
+decoding="async">
 
 </div>
 
@@ -863,7 +1036,12 @@ rel="noopener noreferrer">
 
 <div class="img">
 
-<img src="hakrs-pier-flip-clean.jpg" width="800" height="500" alt="" loading="lazy" decoding="async">
+<img src="hakrs-pier-flip-clean.jpg"
+width="800"
+height="500"
+alt=""
+loading="lazy"
+decoding="async">
 
 </div>
 
@@ -929,7 +1107,12 @@ SHARK IS LIVE — TAP TO FLIP CARDS 4/4 04/09
 
 <section class="page">
 
-<img src="hakrscastle.jpg" width="1024" height="1536" alt="HAKRs Castle" loading="lazy" decoding="async">
+<img src="hakrscastle.jpg"
+width="1024"
+height="1536"
+alt="HAKRs Castle"
+loading="lazy"
+decoding="async">
 
 </section>
 
@@ -937,7 +1120,12 @@ SHARK IS LIVE — TAP TO FLIP CARDS 4/4 04/09
 
 <section class="page">
 
-<img src="waista-question.jpg" width="1080" height="1920" alt="" loading="lazy" decoding="async">
+<img src="waista-question.jpg"
+width="1080"
+height="1920"
+alt=""
+loading="lazy"
+decoding="async">
 
 </section>
 
@@ -945,7 +1133,13 @@ SHARK IS LIVE — TAP TO FLIP CARDS 4/4 04/09
 
 <section class="page">
 
-<video muted loop playsinline webkit-playsinline preload="none" data-src="Hershey.mp4"></video>
+<video
+muted
+loop
+playsinline
+webkit-playsinline
+preload="none"
+data-src="Hershey.mp4"></video>
 
 </section>
 
@@ -953,7 +1147,12 @@ SHARK IS LIVE — TAP TO FLIP CARDS 4/4 04/09
 
 <section class="page">
 
-<img src="kalshi-trade.jpg" width="1080" height="1920" alt="" loading="lazy" decoding="async">
+<img src="kalshi-trade.jpg"
+width="1080"
+height="1920"
+alt=""
+loading="lazy"
+decoding="async">
 
 <a class="tap"
 href="https://kalshi.com"
@@ -967,7 +1166,12 @@ aria-label="Open website"></a>
 
 <section class="page">
 
-<img src="found-in-the-wild.jpg" width="1024" height="1536" alt="JACKPOT — Found in the Wild" loading="lazy" decoding="async">
+<img src="found-in-the-wild.jpg"
+width="1024"
+height="1536"
+alt="JACKPOT — Found in the Wild"
+loading="lazy"
+decoding="async">
 
 </section>
 
@@ -975,7 +1179,12 @@ aria-label="Open website"></a>
 
 <section class="page">
 
-<img src="adults-only-beach.jpg" width="1080" height="1920" alt="" loading="lazy" decoding="async">
+<img src="adults-only-beach.jpg"
+width="1080"
+height="1920"
+alt=""
+loading="lazy"
+decoding="async">
 
 </section>
 
@@ -1014,7 +1223,11 @@ target="_self"
 rel="noopener noreferrer"
 aria-label="Open Grok">
 
-<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round">
+<svg viewBox="0 0 24 24"
+fill="none"
+stroke="#fff"
+stroke-width="2"
+stroke-linecap="round">
 
 <circle cx="12" cy="12" r="8"/>
 
@@ -1023,6 +1236,10 @@ aria-label="Open Grok">
 </svg>
 
 </a>
+
+<!-- INVISIBLE LINK TRANSITION -->
+
+<div id="link-transition" aria-hidden="true"></div>
 
 <script>
 
@@ -1039,6 +1256,12 @@ const shop=document.querySelector(".shop");
 const avatars=document.querySelector(".avatars");
 const grok=document.querySelector(".grok-bubble");
 const opening=document.querySelector(".opening");
+
+const linkTransition=document.getElementById("link-transition");
+
+const thrfeedPage=document.getElementById("thrfeed-page");
+const thrfeedImage=document.getElementById("thrfeed-image");
+const thrfeedLink=document.getElementById("thrfeed-link");
 
 const videos=pages.map(p=>p.querySelector("video"));
 
@@ -1064,11 +1287,26 @@ saved&&Number.isInteger(saved.page)?saved.page:0,
 0,N-1
 );
 
+if(saved&&saved.pageKey){
+
+const restored=pages.findIndex(
+p=>pageKey(p)===saved.pageKey
+);
+
+if(restored>=0)i=restored;
+
+}
+
 let gesture=null;
 let neighbor=-1;
 let offset=0;
 let timer=0;
 let blocked=0;
+
+let leaving=false;
+let committing=null;
+let exitTimer=0;
+let exitFallback=0;
 
 let lastShop=saved?Number(saved.shop)||0:0;
 
@@ -1108,6 +1346,26 @@ opening.hidden=true;
 
 });
 
+/* STABLE PAGE IDENTIFICATION */
+
+function pageKey(p){
+
+if(!p)return "";
+
+if(p.querySelector(".shop"))return "shop";
+
+if(p.classList.contains("final"))return "private-access";
+
+const v=p.querySelector("video");
+
+if(v)return v.dataset.src||"";
+
+const img=p.querySelector("img");
+
+return img?img.getAttribute("src"):"";
+
+}
+
 /* SAVE EXACT PAGE AND SHOP POSITION */
 
 function remember(){
@@ -1126,6 +1384,8 @@ fisshhfilet:{
 
 page:i,
 
+pageKey:pageKey(pages[i]),
+
 shop:lastShop,
 
 avatars:lastAvatars
@@ -1143,6 +1403,81 @@ function restoreScroll(){
 shop.scrollTop=lastShop;
 
 avatars.scrollLeft=lastAvatars;
+
+}
+
+/* THRFEED SQUARE AND ARROW CLICK AREA */
+
+function updateThrfeedLink(){
+
+if(
+!thrfeedImage.naturalWidth||
+!thrfeedImage.naturalHeight
+){
+
+thrfeedLink.classList.remove("ready");
+
+return;
+
+}
+
+const pageWidth=thrfeedPage.clientWidth;
+
+const pageHeight=thrfeedPage.clientHeight;
+
+if(!pageWidth||!pageHeight)return;
+
+const imageWidth=thrfeedImage.naturalWidth;
+
+const imageHeight=thrfeedImage.naturalHeight;
+
+const scale=Math.min(
+
+pageWidth/imageWidth,
+
+pageHeight/imageHeight
+
+);
+
+const displayedWidth=imageWidth*scale;
+
+const displayedHeight=imageHeight*scale;
+
+const imageLeft=(pageWidth-displayedWidth)/2;
+
+const imageTop=(pageHeight-displayedHeight)/2;
+
+thrfeedLink.style.left=
+
+(imageLeft+displayedWidth*.055)+"px";
+
+thrfeedLink.style.top=
+
+(imageTop+displayedHeight*.47)+"px";
+
+thrfeedLink.style.width=
+
+(displayedWidth*.365)+"px";
+
+thrfeedLink.style.height=
+
+(displayedHeight*.126)+"px";
+
+thrfeedLink.classList.add("ready");
+
+}
+
+thrfeedImage.addEventListener(
+
+"load",
+
+updateThrfeedLink
+
+);
+
+if(thrfeedImage.complete){
+
+updateThrfeedLink();
 
 }
 
@@ -1232,6 +1567,12 @@ prepare(videos[k],slow()?"metadata":"auto");
 
 if(i===glow)connect(grok);
 
+if(pages[i]===thrfeedPage){
+
+updateThrfeedLink();
+
+}
+
 }
 
 /* VIDEO CONTROL */
@@ -1248,7 +1589,7 @@ if(v&&!v.paused)v.pause();
 
 function play(){
 
-if(document.hidden)return;
+if(document.hidden||leaving)return;
 
 const v=videos[i];
 
@@ -1532,7 +1873,7 @@ remember();
 
 document.addEventListener("touchstart",e=>{
 
-if(!opening.hidden)return;
+if(!opening.hidden||leaving)return;
 
 if(e.touches.length!==1){
 
@@ -1580,7 +1921,7 @@ avatarLeft:avatars.scrollLeft
 
 document.addEventListener("touchmove",e=>{
 
-if(!gesture)return;
+if(!gesture||leaving)return;
 
 const a=gesture;
 
@@ -1677,16 +2018,123 @@ finish(true);
 
 },{passive:true});
 
+/* RESET LINK TRANSITION */
+
+function resetTransition(){
+
+clearTimeout(exitTimer);
+
+clearTimeout(exitFallback);
+
+exitTimer=0;
+
+exitFallback=0;
+
+committing=null;
+
+leaving=false;
+
+linkTransition.classList.remove("active");
+
+document.documentElement.classList.remove("returning");
+
+}
+
+/* SMOOTH EXTERNAL NAVIGATION */
+
+function openExternal(a){
+
+if(leaving)return;
+
+gesture=null;
+
+seal();
+
+remember();
+
+a.blur();
+
+restoreScroll();
+
+connect(a);
+
+pauseAll();
+
+leaving=true;
+
+linkTransition.classList.add("active");
+
+const reducedMotion=window.matchMedia(
+
+"(prefers-reduced-motion: reduce)"
+
+).matches;
+
+function navigate(){
+
+exitTimer=0;
+
+committing=a;
+
+try{
+
+a.click();
+
+}catch(e){
+
+resetTransition();
+
+play();
+
+return;
+
+}finally{
+
+committing=null;
+
+}
+
+exitFallback=setTimeout(()=>{
+
+if(!document.hidden){
+
+resetTransition();
+
+play();
+
+}
+
+},5000);
+
+}
+
+if(reducedMotion){
+
+navigate();
+
+}else{
+
+exitTimer=setTimeout(navigate,125);
+
+}
+
+}
+
 /* FAST CLICKS WITHOUT PAGE LEAKING */
 
 document.addEventListener("click",e=>{
 
 const a=e.target.closest&&
+
 e.target.closest("a[href]");
+
+if(a&&a===committing)return;
 
 if(
 
 !opening.hidden||
+
+leaving||
 
 (
 e.detail!==0&&
@@ -1721,21 +2169,29 @@ return;
 
 }
 
-/* LOCK THE CURRENT PAGE BEFORE LEAVING */
+if(
 
-gesture=null;
+e.ctrlKey||
 
-seal();
+e.metaKey||
+
+e.shiftKey||
+
+e.altKey
+
+){
 
 remember();
 
-a.blur();
+return;
 
-restoreScroll();
+}
 
-connect(a);
+e.preventDefault();
 
-pauseAll();
+e.stopImmediatePropagation();
+
+openExternal(a);
 
 return;
 
@@ -1773,7 +2229,11 @@ seal();
 
 restoreScroll();
 
+updateThrfeedLink();
+
 warm();
+
+resetTransition();
 
 play();
 
@@ -1795,7 +2255,15 @@ resume();
 
 window.addEventListener("pagehide",leave);
 
-window.addEventListener("pageshow",resume);
+window.addEventListener("pageshow",e=>{
+
+if(e.persisted||!leaving){
+
+resume();
+
+}
+
+});
 
 /* ANDROID SCREEN RESIZE PROTECTION */
 
@@ -1815,19 +2283,43 @@ seal();
 
 }
 
+updateThrfeedLink();
+
 }
 
 window.addEventListener(
+
 "resize",
+
 resize,
+
 {passive:true}
+
 );
 
 window.addEventListener(
+
 "orientationchange",
+
 resize,
+
 {passive:true}
+
 );
+
+if(window.visualViewport){
+
+window.visualViewport.addEventListener(
+
+"resize",
+
+resize,
+
+{passive:true}
+
+);
+
+}
 
 /* KEYBOARD CONTROL */
 
@@ -1835,8 +2327,12 @@ window.addEventListener("keydown",e=>{
 
 if(!opening.hidden||
 
+leaving||
+
 e.target.closest(
+
 "a,button,input,textarea,select"
+
 )
 
 )return;
@@ -1844,8 +2340,11 @@ e.target.closest(
 if([
 
 "ArrowDown",
+
 "PageDown",
+
 "ArrowUp",
+
 "PageUp"
 
 ].includes(e.key)){
@@ -1855,7 +2354,9 @@ e.preventDefault();
 seal();
 
 animateTo(
+
 i+(/Down$/.test(e.key)?1:-1)
+
 );
 
 }
@@ -1868,11 +2369,35 @@ seal();
 
 restoreScroll();
 
+updateThrfeedLink();
+
 warm();
 
 play();
 
 remember();
+
+/* SMOOTH RETURN TO SAVED PAGE */
+
+if(saved){
+
+requestAnimationFrame(()=>{
+
+requestAnimationFrame(()=>{
+
+if(!leaving){
+
+resetTransition();
+
+play();
+
+}
+
+});
+
+});
+
+}
 
 })();
 
