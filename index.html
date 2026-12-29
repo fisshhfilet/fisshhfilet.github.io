@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -12,6 +13,7 @@
 try{
   history.scrollRestoration="manual";
   const n=performance.getEntriesByType("navigation")[0];
+
   if((n?n.type==="back_forward":performance.navigation.type===2)
     &&history.state&&history.state.fisshhfilet){
     document.documentElement.classList.add("returning");
@@ -20,8 +22,6 @@ try{
 </script>
 
 <link rel="preload" as="image" href="hakrs.jpg" fetchpriority="high">
-<link rel="preload" as="image" href="betty.jpg" fetchpriority="low">
-<link rel="preload" as="image" href="Hakrs-live_flippa.jpg" fetchpriority="low">
 
 <link rel="dns-prefetch" href="//www.instagram.com">
 <link rel="dns-prefetch" href="//www.sephora.com">
@@ -43,40 +43,64 @@ html,body{
   inset:0;
   overflow:hidden;
   touch-action:none;
+  overscroll-behavior:none;
+  color-scheme:dark;
 }
 
 body{
   font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;
-  overscroll-behavior:none;
   -webkit-font-smoothing:antialiased;
 }
 
-#feed{
-  position:absolute;
+#feed,#track{
+  position:fixed;
   inset:0;
+  width:100%;
+  height:100%;
   overflow:hidden;
+  overflow:clip;
   background:#000;
 }
 
+#feed{
+  isolation:isolate;
+  touch-action:none;
+}
+
 #track{
-  width:100%;
-  will-change:transform;
+  position:absolute;
+  contain:layout paint;
 }
 
 .page{
+  position:absolute;
+  inset:0;
   width:100%;
   height:100%;
   background:#000;
   display:flex;
   align-items:center;
   justify-content:center;
-  position:relative;
   overflow:hidden;
-  flex-shrink:0;
+  overflow:clip;
+  visibility:hidden;
+  transform:translate3d(0,0,0);
 }
 
-.page > img,
-.page > video,
+.page.visible{
+  visibility:visible;
+}
+
+.page.moving{
+  will-change:transform;
+}
+
+.page:not(.current){
+  pointer-events:none;
+}
+
+.page>img,
+.page>video,
 .betty img{
   width:100%;
   height:100%;
@@ -87,8 +111,10 @@ body{
   pointer-events:none;
 }
 
-.page.white-bg{background:#fff}
-.page.white-bg img{background:#fff}
+.page.white-bg,
+.page.white-bg img{
+  background:#fff;
+}
 
 .betty{
   width:100%;
@@ -104,12 +130,15 @@ body{
   -webkit-tap-highlight-color:transparent;
 }
 
-.tap:active,.tap:focus{
+.tap:active,
+.tap:focus,
+.article-tap:active,
+.article-tap:focus{
   background:transparent;
   outline:none;
 }
 
-/* THRFEED INVISIBLE CLICK AREA */
+/* THRFEED CLICK AREA */
 
 .article-tap{
   display:none;
@@ -127,13 +156,7 @@ body{
   display:block;
 }
 
-.article-tap:active,
-.article-tap:focus{
-  background:transparent;
-  outline:none;
-}
-
-/* SMOOTH LINK TRANSITIONS */
+/* ORIGINAL BLACK LINK TRANSITION */
 
 #link-transition{
   position:fixed;
@@ -144,8 +167,8 @@ body{
   visibility:hidden;
   pointer-events:none;
   transition:
-  opacity 130ms ease,
-  visibility 0s linear 130ms;
+    opacity 130ms ease,
+    visibility 0s linear 130ms;
 }
 
 #link-transition.active,
@@ -154,8 +177,8 @@ html.returning #link-transition{
   visibility:visible;
   pointer-events:auto;
   transition:
-  opacity 110ms ease,
-  visibility 0s;
+    opacity 110ms ease,
+    visibility 0s;
 }
 
 @media(prefers-reduced-motion:reduce){
@@ -174,7 +197,7 @@ html.returning #link-transition{
   align-items:center;
   justify-content:center;
   z-index:9999;
-  pointer-events:none;
+  pointer-events:auto;
   opacity:1;
   visibility:visible;
   animation:openingOut .7s ease 2.8s forwards;
@@ -185,8 +208,9 @@ html.returning #link-transition{
   font-size:10px;
   letter-spacing:.32em;
   opacity:0;
-  animation:txtIn .8s ease .3s forwards,
-  txtOut .6s ease 2s forwards;
+  animation:
+    txtIn .8s ease .3s forwards,
+    txtOut .6s ease 2s forwards;
 }
 
 @keyframes txtIn{
@@ -204,87 +228,9 @@ html.returning #link-transition{
   to{opacity:0;visibility:hidden}
 }
 
-.hakrs-landing{
-  width:100%;
-  height:100%;
-  background:#000;
-  display:flex;
-  flex-direction:column;
-  align-items:center;
-  justify-content:center;
-  text-align:center;
-  position:relative;
-}
-
-.hakrs-title{
-  font-family:ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;
-  font-weight:900;
-  font-size:clamp(48px,13vw,86px);
-  line-height:.92;
-  letter-spacing:-.065em;
-  color:#fff;
-  white-space:nowrap;
-}
-
-.hakrs-count{
-  margin-top:42px;
-  color:#cfcfcf;
-  font-family:ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;
-  font-size:clamp(15px,4vw,22px);
-  font-weight:400;
-  letter-spacing:.02em;
-}
-
-.hakrs-instagram{
-  margin-top:72px;
-  display:flex;
-  flex-direction:column;
-  align-items:center;
-  justify-content:center;
-  text-decoration:none;
-  color:#fff;
-  -webkit-tap-highlight-color:transparent;
-  cursor:pointer;
-}
-
-.hakrs-ig{
-  width:148px;
-  height:148px;
-  border-radius:33px;
-  background:radial-gradient(circle at 30% 107%,#fdf497 0%,#fdf497 8%,#fd5949 45%,#d6249f 60%,#285AEB 90%);
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  transform:translateZ(0);
-  -webkit-transform:translateZ(0);
-  backface-visibility:hidden;
-  isolation:isolate;
-}
-
-.hakrs-ig svg{
-  width:86px;
-  height:86px;
-  display:block;
-  overflow:visible;
-}
-
-.hakrs-click{
-  margin-top:24px;
-  font-family:ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;
-  font-size:20px;
-  color:#cfcfcf;
-  font-weight:400;
-}
-
-.ad-page{background:#000}
-
-.ad-page img{
-  width:100%;
-  height:100%;
-  object-fit:contain;
-  object-position:center center;
-  display:block;
-  background:#000;
+.opening[hidden],
+html.returning .opening{
+  display:none;
 }
 
 .final{
@@ -293,7 +239,12 @@ html.returning #link-transition{
   text-align:center;
 }
 
-/* ORIGINAL GROK BUBBLE */
+a,button{
+  -webkit-tap-highlight-color:transparent;
+  touch-action:manipulation;
+}
+
+/* OPTIMIZED ORIGINAL GROK BUBBLE */
 
 .grok-bubble{
   position:fixed;
@@ -311,20 +262,31 @@ html.returning #link-transition{
   box-shadow:0 6px 22px rgba(0,0,0,.6);
   text-decoration:none;
   -webkit-tap-highlight-color:transparent;
-  touch-action:manipulation;
+  touch-action:none;
   opacity:0;
   visibility:hidden;
   transition:opacity .4s ease,visibility .4s ease;
 }
 
+.grok-bubble::before,
 .grok-bubble::after{
   content:"";
   position:absolute;
-  inset:-2px;
   border-radius:50%;
-  border:1.5px solid rgba(255,255,255,.55);
-  opacity:0;
   pointer-events:none;
+  opacity:0;
+}
+
+.grok-bubble::before{
+  inset:0;
+  box-shadow:0 0 26px 9px rgba(255,255,255,.85);
+  will-change:opacity;
+}
+
+.grok-bubble::after{
+  inset:-2px;
+  border:1.5px solid rgba(255,255,255,.9);
+  will-change:transform,opacity;
 }
 
 .grok-bubble svg{
@@ -342,25 +304,24 @@ html.returning #link-transition{
   opacity:1;
   visibility:visible;
   border-color:#fff;
-  animation:grokFloat 3.6s ease-in-out infinite,
-  grokGlow 1.8s ease-in-out infinite;
+  box-shadow:
+    0 0 8px 2px rgba(255,255,255,.35),
+    0 6px 22px rgba(0,0,0,.6);
+  animation:grokFloat 3.6s ease-in-out infinite;
+  will-change:transform,opacity;
+}
+
+.grok-bubble.glow::before{
+  animation:grokGlow 1.8s ease-in-out infinite;
 }
 
 .grok-bubble.glow::after{
-  opacity:1;
-  border-color:rgba(255,255,255,.9);
   animation:grokPulse 1.6s ease-out infinite;
 }
 
 @keyframes grokGlow{
-  0%,100%{
-    box-shadow:0 0 8px 2px rgba(255,255,255,.35),
-    0 6px 22px rgba(0,0,0,.6)
-  }
-  50%{
-    box-shadow:0 0 26px 9px rgba(255,255,255,.85),
-    0 6px 22px rgba(0,0,0,.6)
-  }
+  0%,100%{opacity:0}
+  50%{opacity:1}
 }
 
 @keyframes grokFloat{
@@ -371,68 +332,6 @@ html.returning #link-transition{
 @keyframes grokPulse{
   0%{transform:scale(1);opacity:.7}
   100%{transform:scale(1.6);opacity:0}
-}
-
-/* ANDROID FULL-SCREEN PAGE CONTROL */
-
-html,body,#feed{
-  overscroll-behavior:none;
-  color-scheme:dark;
-}
-
-#feed{
-  position:fixed;
-  inset:0;
-  overflow:hidden;
-  overflow:clip;
-  isolation:isolate;
-}
-
-#track{
-  position:absolute;
-  inset:0;
-  width:100%;
-  height:100%;
-  overflow:hidden;
-  overflow:clip;
-  contain:layout paint;
-  will-change:auto;
-  transform:none;
-}
-
-.page{
-  position:absolute;
-  inset:0;
-  width:100%;
-  height:100%;
-  overflow:hidden;
-  overflow:clip;
-  visibility:hidden;
-  transform:translate3d(0,0,0);
-  transition:none;
-}
-
-.page.visible{
-  visibility:visible;
-  will-change:transform;
-}
-
-.page:not(.current){
-  pointer-events:none;
-}
-
-.opening[hidden],
-html.returning .opening{
-  display:none;
-}
-
-.opening{
-  pointer-events:auto;
-}
-
-a,button{
-  -webkit-tap-highlight-color:transparent;
-  touch-action:manipulation;
 }
 
 </style>
@@ -453,8 +352,8 @@ a,button{
 <section class="page">
 
 <img src="hakrs.jpg"
-width="1080"
-height="1920"
+width="852"
+height="1846"
 alt="HAKRs.shop"
 fetchpriority="high">
 
@@ -472,9 +371,9 @@ aria-label="Open website"></a>
 
 <div class="betty">
 
-<img src="betty.jpg"
-width="1080"
-height="1920"
+<img data-src="betty.jpg"
+width="941"
+height="1671"
 alt="Betty Top 10"
 decoding="async">
 
@@ -486,24 +385,22 @@ decoding="async">
 
 <section class="page">
 
-<img src="waista.jpg"
-width="1080"
-height="1920"
+<img data-src="waista.jpg"
+width="1024"
+height="1536"
 alt=""
-loading="lazy"
 decoding="async">
 
 </section>
 
-<!-- PAGE 4: YO GROK -->
+<!-- PAGE 4: BREITLING YO GROK -->
 
 <section class="page" data-grok-glow>
 
-<img src="Yogrok.jpg"
-width="1080"
-height="2340"
+<img data-src="Yogrok.jpg"
+width="1280"
+height="1984"
 alt="yo grok"
-loading="lazy"
 decoding="async">
 
 </section>
@@ -512,11 +409,10 @@ decoding="async">
 
 <section class="page">
 
-<img src="lodondeli.jpg"
-width="1080"
-height="1920"
+<img data-src="lodondeli.jpg"
+width="1600"
+height="2988"
 alt="LO-DON' LEMON inside the deli"
-loading="lazy"
 decoding="async">
 
 </section>
@@ -525,11 +421,10 @@ decoding="async">
 
 <section class="page">
 
-<img src="lodon.jpg"
-width="1080"
-height="1920"
+<img data-src="lodon.jpg"
+width="752"
+height="1376"
 alt="LO-DON' Lemon storefront"
-loading="lazy"
 decoding="async">
 
 </section>
@@ -538,11 +433,10 @@ decoding="async">
 
 <section class="page">
 
-<img src="Sharkbait.jpg"
-width="1080"
-height="1920"
+<img data-src="Sharkbait.jpg"
+width="1024"
+height="1536"
 alt=""
-loading="lazy"
 decoding="async">
 
 <a class="tap"
@@ -557,11 +451,10 @@ aria-label="Open website"></a>
 
 <section class="page">
 
-<img src="redfries.jpg"
-width="1080"
-height="1920"
+<img data-src="redfries.jpg"
+width="939"
+height="1675"
 alt=""
-loading="lazy"
 decoding="async">
 
 </section>
@@ -584,11 +477,10 @@ data-src="Sephora.mp4"></video>
 
 <section class="page">
 
-<img src="thrmain.jpg"
-width="1080"
-height="1920"
+<img data-src="thrmain.jpg"
+width="1024"
+height="1536"
 alt=""
-loading="lazy"
 decoding="async">
 
 </section>
@@ -598,11 +490,10 @@ decoding="async">
 <section class="page" id="thrfeed-page">
 
 <img id="thrfeed-image"
-src="thrfeed.jpg"
+data-src="thrfeed.jpg"
 width="1024"
 height="1536"
 alt="The Hollywood Reporter"
-loading="lazy"
 decoding="async">
 
 <a id="thrfeed-link"
@@ -618,11 +509,10 @@ aria-label="Open The Hollywood Reporter"></a>
 
 <section class="page">
 
-<img src="Hakrs-live_flippa.jpg"
-width="1080"
-height="1920"
+<img data-src="Hakrs-live_flippa.jpg"
+width="1024"
+height="1536"
 alt="HAKRS FLIP LIVE"
-loading="lazy"
 decoding="async">
 
 </section>
@@ -631,11 +521,10 @@ decoding="async">
 
 <section class="page">
 
-<img src="qr-ware.jpg"
-width="1080"
-height="1920"
+<img data-src="qr-ware.jpg"
+width="1024"
+height="1536"
 alt=""
-loading="lazy"
 decoding="async">
 
 </section>
@@ -658,11 +547,10 @@ data-src="hakrs-flip-live.mp4"></video>
 
 <section class="page">
 
-<img src="waista-question.jpg"
-width="1080"
-height="1920"
+<img data-src="waista-question.jpg"
+width="1024"
+height="1536"
 alt=""
-loading="lazy"
 decoding="async">
 
 </section>
@@ -685,11 +573,10 @@ data-src="Hershey.mp4"></video>
 
 <section class="page">
 
-<img src="kalshi-trade.jpg"
-width="1080"
-height="1920"
+<img data-src="kalshi-trade.jpg"
+width="1024"
+height="1536"
 alt=""
-loading="lazy"
 decoding="async">
 
 <a class="tap"
@@ -704,11 +591,10 @@ aria-label="Open website"></a>
 
 <section class="page">
 
-<img src="found-in-the-wild.jpg"
+<img data-src="found-in-the-wild.jpg"
 width="1024"
 height="1536"
 alt="JACKPOT — Found in the Wild"
-loading="lazy"
 decoding="async">
 
 </section>
@@ -717,11 +603,10 @@ decoding="async">
 
 <section class="page">
 
-<img src="adults-only-beach.jpg"
-width="1080"
-height="1920"
+<img data-src="adults-only-beach.jpg"
+width="1024"
+height="1536"
 alt=""
-loading="lazy"
 decoding="async">
 
 </section>
@@ -769,8 +654,6 @@ stroke-linecap="round">
 
 </a>
 
-<!-- INVISIBLE LINK TRANSITION -->
-
 <div id="link-transition" aria-hidden="true"></div>
 
 <script>
@@ -780,62 +663,71 @@ stroke-linecap="round">
 "use strict";
 
 const feed=document.getElementById("feed");
-const track=document.getElementById("track");
-const pages=[...track.querySelectorAll(".page")];
+
+const pages=[...document.querySelectorAll("#track>.page")];
+
 const N=pages.length;
 
+const images=pages.map(p=>p.querySelector("img"));
+
+const videos=pages.map(p=>p.querySelector("video"));
+
 const grok=document.querySelector(".grok-bubble");
+
 const opening=document.querySelector(".opening");
 
 const linkTransition=document.getElementById("link-transition");
 
 const thrfeedPage=document.getElementById("thrfeed-page");
-const thrfeedImage=document.getElementById("thrfeed-image");
-const thrfeedLink=document.getElementById("thrfeed-link");
 
-const videos=pages.map(p=>p.querySelector("video"));
+const thrfeedImage=document.getElementById("thrfeed-image");
+
+const thrfeedLink=document.getElementById("thrfeed-link");
 
 const glow=pages.findIndex(
   p=>p.hasAttribute("data-grok-glow")
 );
 
-const clamp=(v,min,max)=>
-  Math.max(min,Math.min(max,v));
+const hakrsVideo=document.querySelector("video[data-play-once]");
 
-/* HAKRS: PLAY ONCE PER SWIPE */
+const clamp=(v,min,max)=>Math.max(min,Math.min(max,v));
 
-const hakrsVideo=videos.find(
-  v=>v&&v.hasAttribute("data-play-once")
+const valid=k=>k>=0&&k<N;
+
+const connection=navigator.connection;
+
+const slow=()=>!!(
+  connection&&(
+    connection.saveData||
+    /2g$/.test(connection.effectiveType||"")
+  )
 );
-
-let hakrsEntered=false;
-let hakrsFinished=false;
-
-if(hakrsVideo){
-
-  hakrsVideo.loop=false;
-
-  hakrsVideo.removeAttribute("loop");
-
-  hakrsVideo.addEventListener("ended",()=>{
-
-    hakrsFinished=true;
-
-    hakrsVideo.pause();
-
-  });
-
-}
-
-/* ORIGINAL REFRESH SETTINGS */
 
 const nav=performance.getEntriesByType("navigation")[0];
 
 const returning=nav
-?nav.type==="back_forward"
-:!!(performance.navigation&&performance.navigation.type===2);
+  ?nav.type==="back_forward"
+  :!!(performance.navigation&&performance.navigation.type===2);
 
 const saved=returning&&history.state&&history.state.fisshhfilet;
+
+/* STABLE PAGE IDENTIFICATION */
+
+function pageKey(k){
+
+  if(!valid(k))return "";
+
+  if(pages[k].classList.contains("final")){
+    return "private-access";
+  }
+
+  const media=videos[k]||images[k];
+
+  return media
+    ?(media.dataset.src||media.getAttribute("src")||"")
+    :"";
+
+}
 
 let i=clamp(
   saved&&Number.isInteger(saved.page)?saved.page:0,
@@ -844,18 +736,18 @@ let i=clamp(
 
 if(saved&&saved.pageKey){
 
-  const restored=pages.findIndex(
-    p=>pageKey(p)===saved.pageKey
+  const k=pages.findIndex(
+    (p,k)=>pageKey(k)===saved.pageKey
   );
 
-  if(restored>=0){
+  if(k>=0){
 
-    i=restored;
+    i=k;
 
   }else if(saved.page===14||saved.page===15){
 
     const next=pages.findIndex(
-      p=>pageKey(p)==="waista-question.jpg"
+      (p,k)=>pageKey(k)==="waista-question.jpg"
     );
 
     if(next>=0)i=next;
@@ -867,40 +759,32 @@ if(saved&&saved.pageKey){
 let gesture=null;
 let neighbor=-1;
 let offset=0;
+let raf=0;
+let latestDy=0;
+
 let timer=0;
 let blocked=0;
-
 let leaving=false;
 let exitFallback=0;
 
-const connection=navigator.connection;
+let viewportHeight=1;
+let warmTimer=0;
+let resizeFrame=0;
 
-const slow=()=>!!(
-  connection&&(
-    connection.saveData||
-    /2g$/.test(connection.effectiveType||"")
-  )
-);
+let hakrsEntered=false;
+let hakrsFinished=false;
 
-const origins=new Map([
+let direction=1;
 
-  ["https://www.instagram.com",{
+const moving=new Set();
 
-    at:performance.now(),
+const animations=[];
 
-    link:document.querySelector(
-      'link[rel="preconnect"][href="https://www.instagram.com"]'
-    )
+const visiblePages=new Set();
 
-  }]
+const decoding=new WeakMap();
 
-]);
-
-try{
-
-  history.scrollRestoration="manual";
-
-}catch(e){}
+const origins=new Map();
 
 opening.hidden=!!saved;
 
@@ -917,25 +801,29 @@ opening.addEventListener("animationend",e=>{
 
 });
 
-/* STABLE PAGE IDENTIFICATION */
+/* HAKRS PLAY ONCE PER SWIPE */
 
-function pageKey(p){
+if(hakrsVideo){
 
-  if(!p)return "";
+  hakrsVideo.loop=false;
 
-  if(p.classList.contains("final"))return "private-access";
+  hakrsVideo.addEventListener("ended",()=>{
 
-  const v=p.querySelector("video");
+    hakrsFinished=true;
 
-  if(v)return v.dataset.src||"";
+    hakrsVideo.pause();
 
-  const img=p.querySelector("img");
-
-  return img?img.getAttribute("src"):"";
+  });
 
 }
 
-/* SAVE EXACT PAGE POSITION */
+try{
+
+  history.scrollRestoration="manual";
+
+}catch(e){}
+
+/* SAVE EXACT PAGE */
 
 function remember(){
 
@@ -949,7 +837,7 @@ function remember(){
 
         page:i,
 
-        pageKey:pageKey(pages[i])
+        pageKey:pageKey(i)
 
       }
 
@@ -959,14 +847,15 @@ function remember(){
 
 }
 
-/* THRFEED SQUARE AND ARROW CLICK AREA */
+/* ORIGINAL HOLLYWOOD REPORTER CLICK AREA */
 
 function updateThrfeedLink(){
 
-  if(
-    !thrfeedImage.naturalWidth||
-    !thrfeedImage.naturalHeight
-  ){
+  const iw=thrfeedImage.naturalWidth;
+
+  const ih=thrfeedImage.naturalHeight;
+
+  if(!iw||!ih){
 
     thrfeedLink.classList.remove("ready");
 
@@ -974,62 +863,35 @@ function updateThrfeedLink(){
 
   }
 
-  const pageWidth=thrfeedPage.clientWidth;
+  const pw=thrfeedPage.clientWidth;
 
-  const pageHeight=thrfeedPage.clientHeight;
+  const ph=thrfeedPage.clientHeight;
 
-  if(!pageWidth||!pageHeight)return;
+  if(!pw||!ph)return;
 
-  const imageWidth=thrfeedImage.naturalWidth;
+  const scale=Math.min(pw/iw,ph/ih);
 
-  const imageHeight=thrfeedImage.naturalHeight;
+  const w=iw*scale;
 
-  const scale=Math.min(
+  const h=ih*scale;
 
-    pageWidth/imageWidth,
+  Object.assign(thrfeedLink.style,{
 
-    pageHeight/imageHeight
+    left:(pw-w)/2+w*.055+"px",
 
-  );
+    top:(ph-h)/2+h*.47+"px",
 
-  const displayedWidth=imageWidth*scale;
+    width:w*.365+"px",
 
-  const displayedHeight=imageHeight*scale;
+    height:h*.126+"px"
 
-  const imageLeft=(pageWidth-displayedWidth)/2;
-
-  const imageTop=(pageHeight-displayedHeight)/2;
-
-  thrfeedLink.style.left=
-
-    (imageLeft+displayedWidth*.055)+"px";
-
-  thrfeedLink.style.top=
-
-    (imageTop+displayedHeight*.47)+"px";
-
-  thrfeedLink.style.width=
-
-    (displayedWidth*.365)+"px";
-
-  thrfeedLink.style.height=
-
-    (displayedHeight*.126)+"px";
+  });
 
   thrfeedLink.classList.add("ready");
 
 }
 
-thrfeedImage.addEventListener(
-  "load",
-  updateThrfeedLink
-);
-
-if(thrfeedImage.complete){
-
-  updateThrfeedLink();
-
-}
+thrfeedImage.addEventListener("load",updateThrfeedLink);
 
 /* FAST EXTERNAL CONNECTIONS */
 
@@ -1043,31 +905,33 @@ function connect(a){
 
     if(origin===location.origin)return;
 
-    const now=performance.now();
+    const last=origins.get(origin);
 
-    const previous=origins.get(origin);
+    if(last&&performance.now()-last.at<30000)return;
 
-    if(previous&&now-previous.at<30000)return;
+    if(last)last.link.remove();
 
-    if(previous&&previous.link){
+    const existing=document.querySelector(
+      'link[rel="preconnect"][href="'+origin+'"]'
+    );
 
-      previous.link.remove();
+    const link=existing||document.createElement("link");
+
+    link.rel="preconnect";
+
+    link.href=origin;
+
+    if(!existing){
+
+      document.head.appendChild(link);
 
     }
 
-    const l=document.createElement("link");
-
-    l.rel="preconnect";
-
-    l.href=origin;
-
-    document.head.appendChild(l);
-
     origins.set(origin,{
 
-      at:now,
+      at:performance.now(),
 
-      link:l
+      link
 
     });
 
@@ -1075,7 +939,47 @@ function connect(a){
 
 }
 
-/* VIDEO PREPARATION */
+/* ADVANCED IMAGE LOADING */
+
+function requestImage(k,priority="auto"){
+
+  if(!valid(k))return Promise.resolve();
+
+  const img=images[k];
+
+  if(!img)return Promise.resolve();
+
+  img.fetchPriority=priority;
+
+  if(!img.hasAttribute("src")){
+
+    img.src=img.dataset.src;
+
+  }
+
+  if(decoding.has(img)){
+
+    return decoding.get(img);
+
+  }
+
+  if(typeof img.decode!=="function"){
+
+    return Promise.resolve();
+
+  }
+
+  const pending=img.decode()
+    .catch(()=>{})
+    .finally(()=>decoding.delete(img));
+
+  decoding.set(img,pending);
+
+  return pending;
+
+}
+
+/* VIDEO BUFFER PREPARATION */
 
 function prepare(v,mode){
 
@@ -1095,45 +999,71 @@ function prepare(v,mode){
 
 }
 
-/* SMART PRELOADING */
+/* SMART NEARBY MEDIA LOADING */
 
 function warm(){
 
-  const distance=slow()?1:2;
+  clearTimeout(warmTimer);
 
-  pages.forEach((p,k)=>{
+  if(document.hidden||leaving)return;
+
+  const radius=slow()?1:3;
+
+  const order=[
+
+    i,
+
+    i+direction,
+
+    i-direction
+
+  ];
+
+  for(let d=2;d<=radius;d++){
+
+    order.push(i+d*direction);
+
+  }
+
+  for(const k of order){
+
+    if(!valid(k))continue;
 
     const d=Math.abs(k-i);
 
-    if(d>distance)return;
+    requestImage(
 
-    p.querySelectorAll("img[loading=lazy]").forEach(img=>{
+      k,
 
-      img.loading="eager";
+      d<=1?"high":"low"
 
-      if(d===0){
+    );
 
-        img.fetchPriority="high";
+    if(d<=2&&k!==i){
 
-      }
+      prepare(
 
-    });
+        videos[k],
+
+        d===1&&!slow()?"auto":"metadata"
+
+      );
+
+    }
 
     if(d<=1){
 
-      p.querySelectorAll("a[href]").forEach(connect);
+      pages[k].querySelectorAll("a[href]").forEach(connect);
 
     }
 
-    if(k!==i&&d===1){
+  }
 
-      prepare(videos[k],slow()?"metadata":"auto");
+  if(i===glow){
 
-    }
+    connect(grok);
 
-  });
-
-  if(i===glow)connect(grok);
+  }
 
   if(pages[i]===thrfeedPage){
 
@@ -1143,7 +1073,15 @@ function warm(){
 
 }
 
-/* VIDEO CONTROL */
+function scheduleWarm(){
+
+  clearTimeout(warmTimer);
+
+  warmTimer=setTimeout(warm,60);
+
+}
+
+/* VIDEO PLAYBACK */
 
 function pauseAll(){
 
@@ -1155,7 +1093,33 @@ function pauseAll(){
 
 }
 
-function play(fromSwipe=false){
+function resetVideo(v){
+
+  if(!v)return;
+
+  v.pause();
+
+  if(v===hakrsVideo){
+
+    hakrsEntered=false;
+
+    hakrsFinished=false;
+
+  }
+
+  if(v.readyState>0){
+
+    try{
+
+      v.currentTime=0;
+
+    }catch(e){}
+
+  }
+
+}
+
+function play(){
 
   if(document.hidden||leaving)return;
 
@@ -1169,37 +1133,13 @@ function play(fromSwipe=false){
 
   v.playsInline=true;
 
-  if(v===hakrsVideo){
+  if(
 
-    v.loop=false;
+    v===hakrsVideo&&
 
-    if(fromSwipe){
+    (!hakrsEntered||hakrsFinished||v.ended)
 
-      hakrsEntered=true;
-
-      hakrsFinished=false;
-
-      v.pause();
-
-      try{
-
-        v.currentTime=0;
-
-      }catch(e){}
-
-    }
-
-    if(
-      !hakrsEntered||
-      hakrsFinished||
-      (!fromSwipe&&v.ended)
-    ){
-
-      return;
-
-    }
-
-  }
+  )return;
 
   if(v.paused){
 
@@ -1209,103 +1149,213 @@ function play(fromSwipe=false){
 
 }
 
-/* INDIVIDUAL PAGE MOVEMENT */
+function enterVideo(){
 
-function position(k,y,animate=false){
+  const v=videos[i];
 
-  if(k<0||k>=N)return;
+  if(!v)return;
 
-  const p=pages[k];
+  if(v===hakrsVideo){
 
-  p.style.transition=animate
-    ?"transform 230ms cubic-bezier(.22,.9,.3,1)"
-    :"none";
+    hakrsEntered=true;
 
-  p.style.transform=
-    "translate3d(0,"+y+"%,0)";
+    hakrsFinished=false;
+
+  }
+
+  prepare(v,"auto");
+
+  if(
+
+    v.readyState>0&&
+
+    (v.currentTime!==0||v.ended)
+
+  ){
+
+    try{
+
+      v.currentTime=0;
+
+    }catch(e){}
+
+  }
+
+  play();
 
 }
 
-function visible(k,on){
+/* ANDROID FRAME-SYNCHRONIZED SWIPE ENGINE */
 
-  if(k>=0&&k<N){
+const translate=y=>"translate3d(0,"+y+"%,0)";
 
-    pages[k].classList.toggle("visible",on);
+function position(k,y){
+
+  if(valid(k)){
+
+    pages[k].style.transform=translate(y);
 
   }
 
 }
 
-function current(){
+function show(k,on){
 
-  pages.forEach((p,k)=>{
+  if(!valid(k))return;
 
-    p.classList.toggle("current",k===i);
+  if(on){
 
-    p.inert=k!==i;
+    if(!visiblePages.has(k)){
 
-  });
+      pages[k].classList.add("visible");
+
+      visiblePages.add(k);
+
+    }
+
+  }else if(visiblePages.has(k)){
+
+    pages[k].classList.remove("visible");
+
+    visiblePages.delete(k);
+
+  }
+
+}
+
+function layer(k){
+
+  if(valid(k)&&!moving.has(k)){
+
+    pages[k].classList.add("moving");
+
+    moving.add(k);
+
+  }
+
+}
+
+function setCurrent(old){
+
+  if(valid(old)&&old!==i){
+
+    pages[old].classList.remove("current");
+
+    pages[old].inert=true;
+
+  }
+
+  pages[i].classList.add("current");
+
+  pages[i].inert=false;
 
   grok.classList.toggle("glow",i===glow);
 
 }
 
-/* PREVENT OTHER PAGES FROM LEAKING */
+function stopFrame(){
+
+  if(raf){
+
+    cancelAnimationFrame(raf);
+
+    raf=0;
+
+  }
+
+}
+
+/* PREVENT PAGE LEAKING */
 
 function seal(){
+
+  stopFrame();
 
   clearTimeout(timer);
 
   timer=0;
 
+  for(const a of animations){
+
+    a.cancel();
+
+  }
+
+  animations.length=0;
+
+  for(const k of [...visiblePages]){
+
+    if(k!==i)show(k,false);
+
+  }
+
+  for(const k of moving){
+
+    position(k,0);
+
+    pages[k].classList.remove("moving");
+
+  }
+
+  moving.clear();
+
   neighbor=-1;
 
   offset=0;
 
-  pages.forEach((p,k)=>{
+  position(i,0);
 
-    position(k,0);
-
-    visible(k,k===i);
-
-  });
-
-  current();
+  show(i,true);
 
 }
 
-function height(){
-
-  return Math.max(
-    1,
-    feed.clientHeight||innerHeight
-  );
-
-}
-
-/* SHOW NEIGHBOR ONLY DURING SWIPE */
+/* ONLY CURRENT AND NEXT PAGE MOVE */
 
 function drag(dy){
 
-  const direction=Math.sign(dy);
+  const dir=Math.sign(dy);
 
-  const next=i+direction;
+  const next=i+dir;
 
   let d=-clamp(
-    dy/height()*100,
+
+    dy/viewportHeight*100,
+
     -100,
+
     100
+
   );
 
-  const n=direction&&next>=0&&next<N
-    ?next
-    :-1;
+  const n=dir&&valid(next)?next:-1;
 
   if(neighbor!==n){
 
-    visible(neighbor,false);
+    show(neighbor,false);
+
+    if(valid(neighbor)){
+
+      pages[neighbor].classList.remove("moving");
+
+      moving.delete(neighbor);
+
+    }
 
     neighbor=n;
+
+    if(n>=0){
+
+      requestImage(n,"high");
+
+      prepare(
+
+        videos[n],
+
+        slow()?"metadata":"auto"
+
+      );
+
+    }
 
   }
 
@@ -1313,21 +1363,77 @@ function drag(dy){
 
   offset=d;
 
-  visible(i,true);
+  layer(i);
 
   position(i,d);
 
+  show(i,true);
+
   if(n>=0){
 
-    position(n,d+direction*100);
+    layer(n);
 
-    visible(n,true);
+    position(n,d+dir*100);
+
+    show(n,true);
 
   }
 
 }
 
-/* SMOOTH ONE-PAGE TRANSITION */
+/* ONE UPDATE PER SCREEN FRAME */
+
+function queueDrag(dy){
+
+  latestDy=dy;
+
+  if(!raf){
+
+    raf=requestAnimationFrame(()=>{
+
+      raf=0;
+
+      drag(latestDy);
+
+    });
+
+  }
+
+}
+
+/* ORIGINAL 230MS SWIPE TRANSITION */
+
+function tween(k,from,to){
+
+  if(!valid(k))return;
+
+  layer(k);
+
+  position(k,to);
+
+  const a=pages[k].animate(
+
+    [
+
+      {transform:translate(from)},
+
+      {transform:translate(to)}
+
+    ],
+
+    {
+
+      duration:230,
+
+      easing:"cubic-bezier(.22,.9,.3,1)"
+
+    }
+
+  );
+
+  animations.push(a);
+
+}
 
 function animateTo(next){
 
@@ -1335,69 +1441,53 @@ function animateTo(next){
 
   const old=i;
 
-  const direction=Math.sign(next-old);
+  const dir=Math.sign(next-old);
 
-  const n=neighbor;
+  if(dir){
 
-  if(direction){
+    if(neighbor!==next){
 
-    if(n!==next){
-
-      drag(direction*1);
+      drag(dir);
 
     }
 
-    const v=videos[old];
+    const start=offset;
 
-    if(v){
+    resetVideo(videos[old]);
 
-      v.pause();
-
-      if(v===hakrsVideo){
-
-        hakrsEntered=false;
-
-        hakrsFinished=false;
-
-      }
-
-      if(v.readyState>0){
-
-        try{
-
-          v.currentTime=0;
-
-        }catch(e){}
-
-      }
-
-    }
+    direction=dir;
 
     i=next;
 
-    current();
+    setCurrent(old);
 
-    warm();
+    tween(old,start,-dir*100);
 
-    track.getBoundingClientRect();
+    tween(i,start+dir*100,0);
 
-    position(old,-direction*100,true);
-
-    position(i,0,true);
-
-    play(true);
+    enterVideo();
 
     remember();
 
+    scheduleWarm();
+
   }else{
 
-    track.getBoundingClientRect();
+    tween(i,offset,0);
 
-    position(i,0,true);
+    if(neighbor>=0){
 
-    if(n>=0){
+      const dir=Math.sign(neighbor-i);
 
-      position(n,Math.sign(n-i)*100,true);
+      tween(
+
+        neighbor,
+
+        offset+dir*100,
+
+        dir*100
+
+      );
 
     }
 
@@ -1415,24 +1505,34 @@ function finish(cancelled,touch){
 
   if(!gesture)return;
 
-  const a=gesture;
+  const g=gesture;
 
   gesture=null;
 
-  if(a.mode){
+  if(g.mode){
 
     blocked=performance.now()+350;
 
   }
 
-  if(a.mode==="feed"){
+  if(g.mode==="feed"){
+
+    stopFrame();
 
     const dy=touch
-      ?a.y-touch.clientY
-      :a.dy;
+
+      ?g.y-touch.clientY
+
+      :g.dy;
+
+    drag(dy);
 
     const dt=Math.max(
-      1,performance.now()-a.time
+
+      1,
+
+      performance.now()-g.time
+
     );
 
     const strong=!cancelled&&(
@@ -1440,17 +1540,20 @@ function finish(cancelled,touch){
       Math.abs(dy)>56||
 
       (
+
         Math.abs(dy)>22&&
+
         Math.abs(dy/dt)>.45
+
       )
 
     );
 
-    const next=strong
-      ?i+(dy>0?1:-1)
-      :i;
+    animateTo(
 
-    animateTo(next);
+      strong?i+(dy>0?1:-1):i
+
+    );
 
   }
 
@@ -1474,15 +1577,28 @@ document.addEventListener("touchstart",e=>{
 
   const t=e.touches[0];
 
-  const a=e.target.closest&&e.target.closest("a[href]");
+  viewportHeight=Math.max(
+
+    1,
+
+    feed.clientHeight||innerHeight
+
+  );
+
+  const a=e.target.closest&&
+
+    e.target.closest("a[href]");
 
   if(a){
 
-    const page=a.closest(".page");
+    const p=a.closest(".page");
 
     if(
-      (!page||page===pages[i])&&
+
+      (!p||p===pages[i])&&
+
       (a!==grok||i===glow)
+
     ){
 
       connect(a);
@@ -1517,48 +1633,51 @@ document.addEventListener("touchmove",e=>{
 
   if(!gesture||leaving)return;
 
-  const a=gesture;
+  const g=gesture;
 
   const t=[...e.touches].find(
-    t=>t.identifier===a.id
+
+    t=>t.identifier===g.id
+
   );
 
   if(!t)return;
 
-  const dx=a.x-t.clientX;
+  const dx=g.x-t.clientX;
 
-  const dy=a.y-t.clientY;
+  const dy=g.y-t.clientY;
 
-  a.dy=dy;
+  g.dy=dy;
 
-  if(!a.mode){
+  if(!g.mode){
 
     if(
 
       Math.max(
+
         Math.abs(dx),
+
         Math.abs(dy)
+
       )<10
 
     )return;
 
-    if(Math.abs(dx)>Math.abs(dy)){
+    g.mode=
 
-      a.mode="horizontal";
+      Math.abs(dx)>Math.abs(dy)
 
-    }else{
+      ?"horizontal"
 
-      a.mode="feed";
-
-    }
+      :"feed";
 
   }
 
   if(e.cancelable)e.preventDefault();
 
-  if(a.mode==="feed"){
+  if(g.mode==="feed"){
 
-    drag(dy);
+    queueDrag(dy);
 
   }
 
@@ -1586,7 +1705,7 @@ document.addEventListener("touchcancel",()=>{
 
 },{passive:true});
 
-/* RESET LINK TRANSITION */
+/* SMOOTH EXTERNAL LINK RETURN */
 
 function resetTransition(){
 
@@ -1601,8 +1720,6 @@ function resetTransition(){
   document.documentElement.classList.remove("returning");
 
 }
-
-/* FAST NATIVE EXTERNAL NAVIGATION */
 
 function openExternal(a){
 
@@ -1624,13 +1741,13 @@ function openExternal(a){
 
   pauseAll();
 
-  /* Website loads immediately while the black fade runs. */
-
   exitFallback=setTimeout(()=>{
 
     if(!document.hidden){
 
       resetTransition();
+
+      scheduleWarm();
 
       play();
 
@@ -1640,7 +1757,7 @@ function openExternal(a){
 
 }
 
-/* FAST CLICKS WITHOUT PAGE LEAKING */
+/* PREVENT ACCIDENTAL CLICKS DURING SWIPES */
 
 document.addEventListener("click",e=>{
 
@@ -1655,8 +1772,11 @@ document.addEventListener("click",e=>{
     leaving||
 
     (
+
       e.detail!==0&&
+
       performance.now()<blocked
+
     )
 
   ){
@@ -1671,11 +1791,11 @@ document.addEventListener("click",e=>{
 
   if(a){
 
-    const page=a.closest(".page");
+    const p=a.closest(".page");
 
     if(
 
-      (page&&page!==pages[i])||
+      (p&&p!==pages[i])||
 
       (a===grok&&i!==glow)
 
@@ -1729,6 +1849,8 @@ function leave(){
 
   pauseAll();
 
+  clearTimeout(warmTimer);
+
 }
 
 /* RETURN WITHOUT PAGE ANIMATION */
@@ -1743,9 +1865,9 @@ function resume(){
 
   updateThrfeedLink();
 
-  warm();
-
   resetTransition();
+
+  warm();
 
   play();
 
@@ -1753,15 +1875,7 @@ function resume(){
 
 document.addEventListener("visibilitychange",()=>{
 
-  if(document.hidden){
-
-    leave();
-
-  }else{
-
-    resume();
-
-  }
+  document.hidden?leave():resume();
 
 });
 
@@ -1781,34 +1895,64 @@ window.addEventListener("pageshow",e=>{
 
 function resize(){
 
-  if(gesture&&gesture.mode==="feed"){
+  if(resizeFrame)return;
 
-    gesture=null;
+  resizeFrame=requestAnimationFrame(()=>{
 
-    blocked=performance.now()+350;
+    resizeFrame=0;
 
-    seal();
+    const h=Math.max(
 
-  }else if(timer){
+      1,
 
-    seal();
+      feed.clientHeight||innerHeight
 
-  }
+    );
 
-  updateThrfeedLink();
+    if(Math.abs(h-viewportHeight)>2){
+
+      if(gesture&&gesture.mode==="feed"){
+
+        gesture=null;
+
+        blocked=performance.now()+350;
+
+        seal();
+
+      }else if(timer){
+
+        seal();
+
+      }
+
+      viewportHeight=h;
+
+    }
+
+    updateThrfeedLink();
+
+  });
 
 }
 
 window.addEventListener(
+
   "resize",
+
   resize,
+
   {passive:true}
+
 );
 
 window.addEventListener(
+
   "orientationchange",
+
   resize,
+
   {passive:true}
+
 );
 
 if(window.visualViewport){
@@ -1829,7 +1973,9 @@ if(window.visualViewport){
 
 window.addEventListener("keydown",e=>{
 
-  if(!opening.hidden||
+  if(
+
+    !opening.hidden||
 
     leaving||
 
@@ -1867,19 +2013,39 @@ window.addEventListener("keydown",e=>{
 
 });
 
-/* START WITHOUT SHOWING ANOTHER AD */
+/* STARTUP */
+
+pages.forEach((p,k)=>{
+
+  p.inert=k!==i;
+
+});
+
+viewportHeight=Math.max(
+
+  1,
+
+  feed.clientHeight||innerHeight
+
+);
+
+setCurrent(-1);
 
 seal();
 
-updateThrfeedLink();
-
 warm();
-
-play();
 
 remember();
 
-/* SMOOTH RETURN TO SAVED PAGE */
+if(saved&&videos[i]===hakrsVideo){
+
+  hakrsEntered=true;
+
+}
+
+play();
+
+/* RESTORE SAVED PAGE */
 
 if(saved){
 
