@@ -6,7 +6,6 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="theme-color" content="#000000">
 <meta name="color-scheme" content="dark">
-
 <title>fisshhfilet.github.io</title>
 
 <script>
@@ -872,8 +871,6 @@ let timer=0;
 let blocked=0;
 
 let leaving=false;
-let committing=null;
-let exitTimer=0;
 let exitFallback=0;
 
 const connection=navigator.connection;
@@ -885,8 +882,18 @@ const slow=()=>!!(
   )
 );
 
-const origins=new Set([
-  "https://www.instagram.com"
+const origins=new Map([
+
+  ["https://www.instagram.com",{
+
+    at:performance.now(),
+
+    link:document.querySelector(
+      'link[rel="preconnect"][href="https://www.instagram.com"]'
+    )
+
+  }]
+
 ]);
 
 try{
@@ -1034,9 +1041,19 @@ function connect(a){
 
     const origin=new URL(a.href,location.href).origin;
 
-    if(origin===location.origin||origins.has(origin))return;
+    if(origin===location.origin)return;
 
-    origins.add(origin);
+    const now=performance.now();
+
+    const previous=origins.get(origin);
+
+    if(previous&&now-previous.at<30000)return;
+
+    if(previous&&previous.link){
+
+      previous.link.remove();
+
+    }
 
     const l=document.createElement("link");
 
@@ -1045,6 +1062,14 @@ function connect(a){
     l.href=origin;
 
     document.head.appendChild(l);
+
+    origins.set(origin,{
+
+      at:now,
+
+      link:l
+
+    });
 
   }catch(e){}
 
@@ -1143,8 +1168,6 @@ function play(fromSwipe=false){
   v.muted=true;
 
   v.playsInline=true;
-
-  /* HAKRS NEVER CONTINUOUSLY LOOPS */
 
   if(v===hakrsVideo){
 
@@ -1451,6 +1474,23 @@ document.addEventListener("touchstart",e=>{
 
   const t=e.touches[0];
 
+  const a=e.target.closest&&e.target.closest("a[href]");
+
+  if(a){
+
+    const page=a.closest(".page");
+
+    if(
+      (!page||page===pages[i])&&
+      (a!==grok||i===glow)
+    ){
+
+      connect(a);
+
+    }
+
+  }
+
   blocked=0;
 
   gesture={
@@ -1550,15 +1590,9 @@ document.addEventListener("touchcancel",()=>{
 
 function resetTransition(){
 
-  clearTimeout(exitTimer);
-
   clearTimeout(exitFallback);
 
-  exitTimer=0;
-
   exitFallback=0;
-
-  committing=null;
 
   leaving=false;
 
@@ -1568,11 +1602,15 @@ function resetTransition(){
 
 }
 
-/* SMOOTH EXTERNAL NAVIGATION */
+/* FAST NATIVE EXTERNAL NAVIGATION */
 
 function openExternal(a){
 
   if(leaving)return;
+
+  leaving=true;
+
+  linkTransition.classList.add("active");
 
   gesture=null;
 
@@ -1586,63 +1624,19 @@ function openExternal(a){
 
   pauseAll();
 
-  leaving=true;
+  /* Website loads immediately while the black fade runs. */
 
-  linkTransition.classList.add("active");
+  exitFallback=setTimeout(()=>{
 
-  const reducedMotion=window.matchMedia(
-
-    "(prefers-reduced-motion: reduce)"
-
-  ).matches;
-
-  function navigate(){
-
-    exitTimer=0;
-
-    committing=a;
-
-    try{
-
-      a.click();
-
-    }catch(e){
+    if(!document.hidden){
 
       resetTransition();
 
       play();
 
-      return;
-
-    }finally{
-
-      committing=null;
-
     }
 
-    exitFallback=setTimeout(()=>{
-
-      if(!document.hidden){
-
-        resetTransition();
-
-        play();
-
-      }
-
-    },5000);
-
-  }
-
-  if(reducedMotion){
-
-    navigate();
-
-  }else{
-
-    exitTimer=setTimeout(navigate,125);
-
-  }
+  },5000);
 
 }
 
@@ -1653,8 +1647,6 @@ document.addEventListener("click",e=>{
   const a=e.target.closest&&
 
     e.target.closest("a[href]");
-
-  if(a&&a===committing)return;
 
   if(
 
@@ -1712,10 +1704,6 @@ document.addEventListener("click",e=>{
       return;
 
     }
-
-    e.preventDefault();
-
-    e.stopImmediatePropagation();
 
     openExternal(a);
 
