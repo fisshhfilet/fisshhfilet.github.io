@@ -12,10 +12,25 @@
 <script>
 try{
   history.scrollRestoration="manual";
+
+  /* ALWAYS REQUEST FRESH COLD BREW IMAGE */
+
+  const coldBrewURL="coldbrew.jpg?v="+Date.now();
+
+  document.documentElement.dataset.coldbrewUrl=coldBrewURL;
+
   const n=performance.getEntriesByType("navigation")[0];
-  const back=n?n.type==="back_forward":performance.navigation.type===2;
+
+  const back=n
+    ?n.type==="back_forward"
+    :performance.navigation.type===2;
+
   const saved=back&&history.state&&history.state.fisshhfilet;
-  if(saved)document.documentElement.classList.add("returning");
+
+  if(saved){
+    document.documentElement.classList.add("returning");
+  }
+
   const key=saved?saved.pageKey:"hakrs.jpg";
 
   const allowed=[
@@ -39,13 +54,23 @@ try{
   ];
 
   if(allowed.includes(key)){
+
     const link=document.createElement("link");
+
     link.rel="preload";
+
     link.as="image";
-    link.href=key;
+
+    link.href=key==="coldbrew.jpg"
+      ?coldBrewURL
+      :key;
+
     link.fetchPriority="high";
+
     document.head.appendChild(link);
+
   }
+
 }catch(e){}
 </script>
 
@@ -243,7 +268,7 @@ a,button{
   touch-action:manipulation;
 }
 
-/* ORIGINAL GROK FLOAT, PULSE AND GLOW */
+/* ORIGINAL GROK BUBBLE */
 
 .grok-bubble{
   position:fixed;
@@ -779,7 +804,9 @@ if(saved&&saved.pageKey){
   );
 
   if(k>=0){
+
     i=k;
+
   }else if(saved.page===14||saved.page===15){
 
     const next=pages.findIndex(
@@ -844,7 +871,9 @@ opening.addEventListener("animationend",e=>{
     e.target===opening&&
     e.animationName==="openingOut"
   ){
+
     opening.hidden=true;
+
   }
 
 });
@@ -884,10 +913,12 @@ function remember(){
       ...history.state,
 
       fisshhfilet:{
+
         page:i,
         pageKey:pageKey(i),
         hakrsEntered,
         hakrsFinished
+
       }
 
     },"");
@@ -901,6 +932,7 @@ function remember(){
 function updateThrfeedLink(){
 
   const iw=thrfeedImage.naturalWidth;
+
   const ih=thrfeedImage.naturalHeight;
 
   if(!iw||!ih){
@@ -912,6 +944,7 @@ function updateThrfeedLink(){
   }
 
   const pw=thrfeedPage.clientWidth;
+
   const ph=thrfeedPage.clientHeight;
 
   if(!pw||!ph)return;
@@ -919,6 +952,7 @@ function updateThrfeedLink(){
   const scale=Math.min(pw/iw,ph/ih);
 
   const w=iw*scale;
+
   const h=ih*scale;
 
   Object.assign(thrfeedLink.style,{
@@ -971,6 +1005,7 @@ function connect(a){
       document.createElement("link");
 
     link.rel="preconnect";
+
     link.href=origin;
 
     if(!existing){
@@ -1007,9 +1042,28 @@ function requestImage(k,priority="auto"){
 
   }
 
+  /*
+    COLD BREW CACHE FIX
+
+    Always request a fresh version of coldbrew.jpg
+    on a new page load or refresh.
+
+    Preserve the original filename for page restoration.
+
+    All other images continue using the existing
+    optimized loading system.
+  */
+
   if(!img.hasAttribute("src")){
 
-    img.src=img.dataset.src;
+    const file=img.dataset.src;
+
+    img.src=file==="coldbrew.jpg"
+      ?(
+        document.documentElement.dataset.coldbrewUrl||
+        "coldbrew.jpg?v="+Date.now()
+      )
+      :file;
 
   }
 
@@ -1753,13 +1807,6 @@ document.addEventListener("touchcancel",()=>{
 },{passive:true});
 
 /* INSTANT SAME TAB EXTERNAL NAVIGATION */
-
-/*
-  No full screen black overlay.
-  No artificial navigation delay.
-  Keep the original ad visible until
-  Chrome opens the destination.
-*/
 
 function openExternal(a){
 
