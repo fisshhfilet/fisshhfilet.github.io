@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -13,25 +12,17 @@
 <script>
 try{
   history.scrollRestoration="manual";
-
   const n=performance.getEntriesByType("navigation")[0];
-
-  const back=n
-    ?n.type==="back_forward"
-    :performance.navigation.type===2;
-
+  const back=n?n.type==="back_forward":performance.navigation.type===2;
   const saved=back&&history.state&&history.state.fisshhfilet;
-
-  if(saved){
-    document.documentElement.classList.add("returning");
-  }
-
+  if(saved)document.documentElement.classList.add("returning");
   const key=saved?saved.pageKey:"hakrs.jpg";
 
   const allowed=[
     "hakrs.jpg",
     "betty.jpg",
     "waista.jpg",
+    "coldbrew.jpg",
     "Yogrok.jpg",
     "lodondeli.jpg",
     "lodon.jpg",
@@ -48,18 +39,13 @@ try{
   ];
 
   if(allowed.includes(key)){
-
     const link=document.createElement("link");
-
     link.rel="preload";
     link.as="image";
     link.href=key;
     link.fetchPriority="high";
-
     document.head.appendChild(link);
-
   }
-
 }catch(e){}
 </script>
 
@@ -200,7 +186,7 @@ body{
   display:block;
 }
 
-/* ORIGINAL FISSHHFILET OPENING */
+/* ORIGINAL @FISSHHFILET OPENING */
 
 .opening{
   position:fixed;
@@ -257,7 +243,7 @@ a,button{
   touch-action:manipulation;
 }
 
-/* OPTIMIZED ORIGINAL GROK BUBBLE */
+/* ORIGINAL GROK FLOAT, PULSE AND GLOW */
 
 .grok-bubble{
   position:fixed;
@@ -317,11 +303,9 @@ a,button{
   opacity:1;
   visibility:visible;
   border-color:#fff;
-
   box-shadow:
     0 0 8px 2px rgba(255,255,255,.35),
     0 6px 22px rgba(0,0,0,.6);
-
   animation:grokFloat 3.6s ease-in-out infinite;
   will-change:transform,opacity;
 }
@@ -412,7 +396,18 @@ a,button{
 
     </section>
 
-    <!-- PAGE 4: YO GROK -->
+    <!-- PAGE 4: LO-DON COLD BREW -->
+
+    <section class="page">
+
+      <img
+        data-src="coldbrew.jpg"
+        alt="LO-DON Cold Brew"
+        decoding="async">
+
+    </section>
+
+    <!-- PAGE 5: YO GROK -->
 
     <section class="page" data-grok-glow>
 
@@ -425,7 +420,7 @@ a,button{
 
     </section>
 
-    <!-- PAGE 5: LO-DON DELI -->
+    <!-- PAGE 6: LO-DON DELI -->
 
     <section class="page">
 
@@ -438,7 +433,7 @@ a,button{
 
     </section>
 
-    <!-- PAGE 6: LO-DON STOREFRONT -->
+    <!-- PAGE 7: LO-DON STOREFRONT -->
 
     <section class="page">
 
@@ -451,7 +446,7 @@ a,button{
 
     </section>
 
-    <!-- PAGE 7: SHARKBAIT -->
+    <!-- PAGE 8: SHARKBAIT -->
 
     <section class="page">
 
@@ -471,7 +466,7 @@ a,button{
 
     </section>
 
-    <!-- PAGE 8: REDFRIES -->
+    <!-- PAGE 9: REDFRIES -->
 
     <section class="page">
 
@@ -484,7 +479,7 @@ a,button{
 
     </section>
 
-    <!-- PAGE 9: SEPHORA VIDEO -->
+    <!-- PAGE 10: SEPHORA VIDEO -->
 
     <section class="page">
 
@@ -498,7 +493,7 @@ a,button{
 
     </section>
 
-    <!-- PAGE 10: THREADS MAIN -->
+    <!-- PAGE 11: THREADS MAIN -->
 
     <section class="page">
 
@@ -511,7 +506,7 @@ a,button{
 
     </section>
 
-    <!-- PAGE 11: THREADS FEED -->
+    <!-- PAGE 12: THREADS FEED -->
 
     <section class="page" id="thrfeed-page">
 
@@ -533,7 +528,7 @@ a,button{
 
     </section>
 
-    <!-- PAGE 12: HAKRS FLIP PHOTO -->
+    <!-- PAGE 13: HAKRS FLIP PHOTO -->
 
     <section class="page">
 
@@ -546,7 +541,7 @@ a,button{
 
     </section>
 
-    <!-- PAGE 13: QR WARE -->
+    <!-- PAGE 14: QR WARE -->
 
     <section class="page">
 
@@ -559,7 +554,7 @@ a,button{
 
     </section>
 
-    <!-- PAGE 14: HAKRS FLIP LIVE VIDEO -->
+    <!-- PAGE 15: HAKRS FLIP LIVE VIDEO -->
 
     <section class="page">
 
@@ -573,7 +568,7 @@ a,button{
 
     </section>
 
-    <!-- PAGE 15: MCDONALDS -->
+    <!-- PAGE 16: MCDONALDS -->
 
     <section class="page">
 
@@ -586,7 +581,7 @@ a,button{
 
     </section>
 
-    <!-- PAGE 16: HERSHEY VIDEO -->
+    <!-- PAGE 17: HERSHEY VIDEO -->
 
     <section class="page">
 
@@ -600,7 +595,7 @@ a,button{
 
     </section>
 
-    <!-- PAGE 17: KALSHI -->
+    <!-- PAGE 18: KALSHI -->
 
     <section class="page">
 
@@ -620,7 +615,7 @@ a,button{
 
     </section>
 
-    <!-- PAGE 18: FOUND IN THE WILD -->
+    <!-- PAGE 19: FOUND IN THE WILD -->
 
     <section class="page">
 
@@ -633,7 +628,7 @@ a,button{
 
     </section>
 
-    <!-- PAGE 19: ADULTS ONLY -->
+    <!-- PAGE 20: ADULTS ONLY -->
 
     <section class="page">
 
@@ -646,7 +641,7 @@ a,button{
 
     </section>
 
-    <!-- PAGE 20: PRIVATE ACCESS -->
+    <!-- PAGE 21: PRIVATE ACCESS -->
 
     <section class="page final" style="background:#000">
 
@@ -706,13 +701,9 @@ const pages=[
 
 const N=pages.length;
 
-const images=pages.map(
-  p=>p.querySelector("img")
-);
+const images=pages.map(p=>p.querySelector("img"));
 
-const videos=pages.map(
-  p=>p.querySelector("video")
-);
+const videos=pages.map(p=>p.querySelector("video"));
 
 const grok=document.querySelector(".grok-bubble");
 
@@ -788,9 +779,7 @@ if(saved&&saved.pageKey){
   );
 
   if(k>=0){
-
     i=k;
-
   }else if(saved.page===14||saved.page===15){
 
     const next=pages.findIndex(
@@ -837,7 +826,7 @@ const decoding=new WeakMap();
 
 const origins=new Map();
 
-/* ORIGINAL OPENING */
+/* ORIGINAL @FISSHHFILET OPENING */
 
 opening.hidden=!!saved;
 
@@ -855,9 +844,7 @@ opening.addEventListener("animationend",e=>{
     e.target===opening&&
     e.animationName==="openingOut"
   ){
-
     opening.hidden=true;
-
   }
 
 });
@@ -897,15 +884,10 @@ function remember(){
       ...history.state,
 
       fisshhfilet:{
-
         page:i,
-
         pageKey:pageKey(i),
-
         hakrsEntered,
-
         hakrsFinished
-
       }
 
     },"");
@@ -919,7 +901,6 @@ function remember(){
 function updateThrfeedLink(){
 
   const iw=thrfeedImage.naturalWidth;
-
   const ih=thrfeedImage.naturalHeight;
 
   if(!iw||!ih){
@@ -931,31 +912,20 @@ function updateThrfeedLink(){
   }
 
   const pw=thrfeedPage.clientWidth;
-
   const ph=thrfeedPage.clientHeight;
 
   if(!pw||!ph)return;
 
-  const scale=Math.min(
-
-    pw/iw,
-
-    ph/ih
-
-  );
+  const scale=Math.min(pw/iw,ph/ih);
 
   const w=iw*scale;
-
   const h=ih*scale;
 
   Object.assign(thrfeedLink.style,{
 
     left:(pw-w)/2+w*.055+"px",
-
     top:(ph-h)/2+h*.47+"px",
-
     width:w*.365+"px",
-
     height:h*.126+"px"
 
   });
@@ -994,16 +964,13 @@ function connect(a){
     if(last)last.link.remove();
 
     const existing=document.querySelector(
-
       'link[rel="preconnect"][href="'+origin+'"]'
-
     );
 
     const link=existing||
       document.createElement("link");
 
     link.rel="preconnect";
-
     link.href=origin;
 
     if(!existing){
@@ -1065,9 +1032,7 @@ function requestImage(k,priority="auto"){
   }
 
   const pending=img.decode()
-
     .catch(()=>{})
-
     .finally(()=>decoding.delete(img));
 
   decoding.set(img,pending);
@@ -1107,13 +1072,9 @@ function warm(){
   const radius=slow()?1:3;
 
   const order=[
-
     i,
-
     i+direction,
-
     i-direction
-
   ];
 
   for(let d=2;d<=radius;d++){
@@ -1129,21 +1090,15 @@ function warm(){
     const d=Math.abs(k-i);
 
     requestImage(
-
       k,
-
       d<=1?"high":"low"
-
     );
 
     if(d<=2&&k!==i){
 
       prepare(
-
         videos[k],
-
         d===1&&!slow()?"auto":"metadata"
-
       );
 
     }
@@ -1151,9 +1106,7 @@ function warm(){
     if(d<=1){
 
       pages[k]
-
         .querySelectorAll("a[href]")
-
         .forEach(connect);
 
     }
@@ -1231,17 +1184,12 @@ function play(){
   v.playsInline=true;
 
   if(
-
     v===hakrsVideo&&
-
     (
       !hakrsEntered||
-
       hakrsFinished||
-
       v.ended
     )
-
   )return;
 
   if(v.paused){
@@ -1271,11 +1219,8 @@ function enterVideo(){
   prepare(v,"auto");
 
   if(
-
     v.readyState>0&&
-
     (v.currentTime!==0||v.ended)
-
   ){
 
     try{
@@ -1290,10 +1235,9 @@ function enterVideo(){
 
 }
 
-/* GPU-FRIENDLY PAGE TRANSFORMS */
+/* GPU FRIENDLY PAGE TRANSFORMS */
 
 const translate=y=>
-
   "translate3d(0,"+y+"%,0)";
 
 function position(k,y){
@@ -1357,11 +1301,8 @@ function setCurrent(old){
   pages[i].inert=false;
 
   grok.classList.toggle(
-
     "glow",
-
     i===glow
-
   );
 
 }
@@ -1422,7 +1363,7 @@ function seal(){
 
 }
 
-/* REAL-TIME SWIPE MOVEMENT */
+/* REAL TIME SWIPE MOVEMENT */
 
 function drag(dy){
 
@@ -1431,19 +1372,13 @@ function drag(dy){
   const next=i+dir;
 
   let d=-clamp(
-
     dy/viewportHeight*100,
-
     -100,
-
     100
-
   );
 
   const n=dir&&valid(next)
-
     ?next
-
     :-1;
 
   if(neighbor!==n){
@@ -1465,11 +1400,8 @@ function drag(dy){
       requestImage(n,"high");
 
       prepare(
-
         videos[n],
-
         slow()?"metadata":"auto"
-
       );
 
     }
@@ -1535,19 +1467,13 @@ function tween(k,from,to){
   const a=pages[k].animate(
 
     [
-
       {transform:translate(from)},
-
       {transform:translate(to)}
-
     ],
 
     {
-
       duration:230,
-
       easing:"cubic-bezier(.22,.9,.3,1)"
-
     }
 
   );
@@ -1601,13 +1527,9 @@ function animateTo(next){
       const dir=Math.sign(neighbor-i);
 
       tween(
-
         neighbor,
-
         offset+dir*100,
-
         dir*100
-
       );
 
     }
@@ -1675,37 +1597,24 @@ function finish(cancelled,touch){
     stopFrame();
 
     const dy=touch
-
       ?g.y-touch.clientY
-
       :g.dy;
 
     const dt=Math.max(
-
       1,
-
       performance.now()-g.time
-
     );
 
     const strong=!cancelled&&(
-
       Math.abs(dy)>56||
-
       (
-
         Math.abs(dy)>22&&
-
         Math.abs(dy/dt)>.45
-
       )
-
     );
 
     const step=strong
-
       ?Math.sign(dy)
-
       :0;
 
     if(timer){
@@ -1741,15 +1650,11 @@ document.addEventListener("touchstart",e=>{
   const t=e.touches[0];
 
   viewportHeight=Math.max(
-
     1,
-
     feed.clientHeight||innerHeight
-
   );
 
   const a=e.target.closest&&
-
     e.target.closest("a[href]");
 
   if(a){
@@ -1757,11 +1662,8 @@ document.addEventListener("touchstart",e=>{
     const p=a.closest(".page");
 
     if(
-
       (!p||p===pages[i])&&
-
       (a!==grok||i===glow)
-
     ){
 
       connect(a);
@@ -1775,15 +1677,10 @@ document.addEventListener("touchstart",e=>{
   gesture={
 
     id:t.identifier,
-
     x:t.clientX,
-
     y:t.clientY,
-
     time:performance.now(),
-
     mode:"",
-
     dy:0
 
   };
@@ -1799,9 +1696,7 @@ document.addEventListener("touchmove",e=>{
   const g=gesture;
 
   const t=[...e.touches].find(
-
     t=>t.identifier===g.id
-
   );
 
   if(!t)return;
@@ -1815,21 +1710,14 @@ document.addEventListener("touchmove",e=>{
   if(!g.mode){
 
     if(
-
       Math.max(
-
         Math.abs(dx),
-
         Math.abs(dy)
-
       )<10
-
     )return;
 
     g.mode=Math.abs(dx)>Math.abs(dy)
-
       ?"horizontal"
-
       :"feed";
 
   }
@@ -1851,9 +1739,7 @@ document.addEventListener("touchend",e=>{
   if(!gesture)return;
 
   const t=[...e.changedTouches].find(
-
     t=>t.identifier===gesture.id
-
   );
 
   if(t)finish(false,t);
@@ -1866,12 +1752,11 @@ document.addEventListener("touchcancel",()=>{
 
 },{passive:true});
 
-/* INSTANT SAME-TAB EXTERNAL NAVIGATION */
+/* INSTANT SAME TAB EXTERNAL NAVIGATION */
 
 /*
-  No full-screen black overlay.
+  No full screen black overlay.
   No artificial navigation delay.
-  No five-second transition lock.
   Keep the original ad visible until
   Chrome opens the destination.
 */
@@ -1891,27 +1776,17 @@ function openExternal(a){
 document.addEventListener("click",e=>{
 
   const a=e.target.closest&&
-
     e.target.closest("a[href]");
 
   if(
-
     !opening.hidden||
-
     suspended||
-
     timer||
-
     gesture||
-
     (
-
       e.detail!==0&&
-
       performance.now()<blocked
-
     )
-
   ){
 
     e.preventDefault();
@@ -1927,13 +1802,9 @@ document.addEventListener("click",e=>{
     const p=a.closest(".page");
 
     if(
-
       (p&&p!==pages[i])||
-
       (a===grok&&i!==glow)||
-
       performance.now()<linkGuard
-
     ){
 
       e.preventDefault();
@@ -1943,15 +1814,10 @@ document.addEventListener("click",e=>{
     }
 
     if(
-
       e.ctrlKey||
-
       e.metaKey||
-
       e.shiftKey||
-
       e.altKey
-
     ){
 
       remember();
@@ -1970,7 +1836,7 @@ document.addEventListener("click",e=>{
 
 },true);
 
-/* SAVE THE FEED WHEN OPENING EXTERNAL SITES */
+/* SAVE FEED WHEN OPENING EXTERNAL SITES */
 
 function leave(){
 
@@ -1994,7 +1860,7 @@ function leave(){
 
 }
 
-/* INSTANT RETURN TO THE EXACT ORIGINAL AD */
+/* INSTANT RETURN TO EXACT ORIGINAL AD */
 
 function resume(){
 
@@ -2015,7 +1881,6 @@ function resume(){
   updateThrfeedLink();
 
   document.documentElement
-
     .classList.remove("returning");
 
   requestImage(i,"high");
@@ -2083,17 +1948,13 @@ function resize(){
     resizeFrame=0;
 
     const h=Math.max(
-
       1,
-
       feed.clientHeight||innerHeight
-
     );
 
     /*
       Android Chrome's toolbar may resize
       the viewport during a swipe.
-
       Keep the active gesture stable.
     */
 
@@ -2110,35 +1971,23 @@ function resize(){
 }
 
 window.addEventListener(
-
   "resize",
-
   resize,
-
   {passive:true}
-
 );
 
 window.addEventListener(
-
   "orientationchange",
-
   resize,
-
   {passive:true}
-
 );
 
 if(window.visualViewport){
 
   window.visualViewport.addEventListener(
-
     "resize",
-
     resize,
-
     {passive:true}
-
   );
 
 }
@@ -2148,29 +1997,19 @@ if(window.visualViewport){
 window.addEventListener("keydown",e=>{
 
   if(
-
     !opening.hidden||
-
     suspended||
-
     gesture||
-
     e.target.closest(
-
       "a,button,input,textarea,select"
-
     )
-
   )return;
 
   if([
 
     "ArrowDown",
-
     "PageDown",
-
     "ArrowUp",
-
     "PageUp"
 
   ].includes(e.key)){
@@ -2197,7 +2036,7 @@ window.addEventListener("keydown",e=>{
 
 });
 
-/* INITIALIZE THE ORIGINAL FEED */
+/* INITIALIZE ORIGINAL FEED */
 
 pages.forEach((p,k)=>{
 
@@ -2206,11 +2045,8 @@ pages.forEach((p,k)=>{
 });
 
 viewportHeight=Math.max(
-
   1,
-
   feed.clientHeight||innerHeight
-
 );
 
 requestImage(i,"high");
@@ -2220,10 +2056,9 @@ setCurrent(-1);
 seal();
 
 document.documentElement
-
   .classList.remove("returning");
 
-/* PRESERVE HAKRS PLAY-ONCE STATUS */
+/* PRESERVE HAKRS PLAY ONCE STATUS */
 
 if(saved&&videos[i]===hakrsVideo){
 
